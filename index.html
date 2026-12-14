@@ -64,9 +64,9 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 .chatfab.off{opacity:0;pointer-events:none;transform:scale(.6)}
 .chatfab small{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#f2c14e;color:#2a1d17;font:800 13px/22px sans-serif}
 .chatfab small:empty{display:none}
-.chatp{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center;background:#08120f99;opacity:0;pointer-events:none;transition:opacity .25s}
+.chatp{position:fixed;left:0;right:0;top:0;height:100%;z-index:45;display:flex;align-items:flex-end;justify-content:center;background:#08120f99;opacity:0;pointer-events:none;transition:opacity .25s}
 .chatp.show{opacity:1;pointer-events:auto}
-.chatc{width:min(100vw,480px);height:min(72vh,560px);display:flex;flex-direction:column;background:var(--cream);color:#2a1d17;border-radius:22px 22px 0 0;padding:12px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.chatc{width:min(100vw,480px);height:min(72vh,560px);max-height:100%;display:flex;flex-direction:column;background:var(--cream);color:#2a1d17;border-radius:22px 22px 0 0;padding:12px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
 .chatp.show .chatc{transform:none}
 .chhd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px}
 .chhd h3{margin:0;font:900 20px "Noto Sans Georgian",sans-serif;color:var(--red)}
@@ -83,7 +83,8 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 .chnote{margin:4px 0;font-size:12px;color:#9a6a3c;text-align:center}
 .chnote:empty{display:none}
 .chform{display:flex;gap:8px;padding-top:6px}
-.chform input{flex:1;min-width:0;height:46px;border-radius:99px;border:2px solid #e2d3b6;background:#fff;padding:0 16px;font-size:16px}
+.chform input{flex:1;min-width:0;height:46px;border-radius:99px;border:2px solid #e2d3b6;background:#fff;padding:0 16px;font-size:16px;color:#2a1d17;-webkit-text-fill-color:#2a1d17;caret-color:#c8323c;opacity:1;user-select:text;-webkit-user-select:text}
+.chform input::placeholder{color:#a8988a;-webkit-text-fill-color:#a8988a}
 .chsend{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px}
 .pick{position:fixed;inset:0;z-index:36;display:grid;place-items:center;padding:20px;background:#08120fcc;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
 .pick.show{opacity:1;pointer-events:auto}
@@ -1102,6 +1103,7 @@ let clrArm=false,clrT;document.addEventListener('click',async e=>{if(e.target.id
  if(dbState==='on'){const ids=[...new Set(chatAll.map(m=>m.did).filter(Boolean))];let bad=0;for(const id of ids){try{await db.doc('chat/'+id).set({who:'',items:[]})}catch(err){bad++}}toast('🗑',bad?'ნაწილი ვერ წაიშალა':'ჩატი გასუფთავდა ✓')}else{chatMine=[];try{localStorage.removeItem('village-chat')}catch(err){}setChat([]);renderChat()}});
 function openChat(){if(me<0)return openPick(openChat);chatp.classList.add('show');renderChat();markSeen();
  chnote.textContent=dbState==='on'?'':(dbState==='wait'?'ჩატი იტვირთება…':'ჩატი ვერ დაუკავშირდა, ახლა მხოლოდ შენ ხედავ.');setTimeout(()=>chin.focus(),250)}
+if(window.visualViewport){const vv=visualViewport,fit=()=>{if(!chatp.classList.contains('show')){chatp.style.height='';chatp.style.top='';return}chatp.style.top=vv.offsetTop+'px';chatp.style.height=vv.height+'px';chlist.scrollTop=chlist.scrollHeight};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);chin.addEventListener('focus',()=>setTimeout(fit,300))}
 function closeChat(){chatp.classList.remove('show');chin.blur()}
 chatfab.onclick=openChat;document.getElementById('chclose').onclick=closeChat;chatp.addEventListener('click',e=>{if(e.target===chatp)closeChat()});
 let chatBusy=false;
