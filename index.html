@@ -2,7 +2,7 @@
 <html lang="ka">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>რვა ფანჯარა, რვა მილოცვა</title>
 <meta name="claude:search" content="A 3D New Year greeting village: eight snowy houses stand in a ring around a big Christmas tree that you can spin with a finger. Wish cards hang on the tree and open when tapped, named gifts under the tree open into personal greeting cards, and each house's resident speaks in a speech bubble. It has a star-tree intro, a New Year countdown, fireworks, Santa's sleigh and a synthesized sleigh-bell carol. Also known as a holiday card site or Christmas village.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,9 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1713;--ink:#f3e6cf;--red:#c8323c;--cream:#f3e6cf;--gold:#f2c14e;--dark:#1d1512}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 body{margin:0;background:linear-gradient(#08120f 0%,#11231c 60%,#1a3329 100%) fixed,var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -79,7 +81,8 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 .toast span{display:block;font-size:46px;line-height:1.1;margin-bottom:6px}
 .batbtn{display:none;pointer-events:auto;margin-top:10px;height:48px;padding:0 22px;border:0;border-radius:99px;background:#fff;color:#1d3a5a;font-weight:900;font-size:16px;box-shadow:0 8px 24px #0009,inset 0 -4px 0 #cfe0ea;animation:bpulse 1.6s ease-in-out infinite}
 .batbtn.show,.batbtn.pro{display:inline-block}
-.whatw{position:relative;display:inline-block;pointer-events:auto}
+.whatw{position:relative;display:none;pointer-events:auto}.whatw.show{display:inline-block;animation:bpop .5s cubic-bezier(.3,1.6,.5,1)}
+#music{display:none!important}
 .whatm{display:none;position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:92vw;padding:8px;border-radius:20px;background:#fffaf0;box-shadow:0 16px 40px #000a;flex-direction:column;gap:6px}
 .whatm.open{display:flex;animation:bpop .35s cubic-bezier(.3,1.6,.5,1)}
 .mitem{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#f3e6cf;color:#5b1a1f;font-weight:800;font-size:15px;text-align:left}
@@ -354,6 +357,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sprig=`<svg viewBox="0 0 120 44" aria-hidden="true"><path d="M60 22C42 6 22 10 14 22c10-2 18 2 22 8-6-6-2-14 6-14-4 6 2 10 8 8-4-4 2-8 10-2zM60 22c18-16 38-12 46 0-10-2-18 2-22 8 6-6 2-14-6-14 4 6-2 10-8 8 4-4-2-8-10-2z" fill="#2f8f4e"/><circle cx="56" cy="26" r="5" fill="#c8323c"/><circle cx="64" cy="26" r="5" fill="#c8323c"/><circle cx="60" cy="19" r="5" fill="#d9434c"/></svg>`;
 
+/* no browser zoom on double-tap or pinch */
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
 /* ---- stars & snow ---- */
 document.getElementById('stars').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*55}%;--s:${5+Math.random()*9}px;--d:${1.5+Math.random()*3}s;animation-delay:-${Math.random()*3}s"></i>`).join('');
 const sc=document.getElementById('snow'),sx=sc.getContext('2d');let flakes=[];
@@ -502,10 +510,12 @@ function buildTree(){const g=new THREE.Group();
  tagIt(g,{k:'tree'});
  /* wish cards */
  const bt=backTex();
- WISHES.forEach((w,k)=>{const y=1.5+(k/Math.max(1,WISHES.length-1))*3.7,a=k*2.39996,r=envR(y)+.22;const hold=new THREE.Group();hold.position.y=y;hold.rotation.y=a;
-  const c=new THREE.Group();c.position.z=r;c.rotation.x=-.32;
-  const f=new THREE.Mesh(new THREE.PlaneGeometry(.62,.78),new THREE.MeshBasicMaterial({map:cardTex(w.title,k),transparent:true}));
-  const b=new THREE.Mesh(new THREE.PlaneGeometry(.62,.78),new THREE.MeshBasicMaterial({map:bt,transparent:true}));b.rotation.y=Math.PI;
+ WISHES.forEach((w,k)=>{const N=WISHES.length,y=1.55+(k/Math.max(1,N-1))*3.5,a=k*(Math.PI*2/N)*3+k*.35,r=Math.max(envR(y+.46),envR(y),envR(y-.47))*1.06+.16;const hold=new THREE.Group();hold.position.y=y;hold.rotation.y=a;
+  {const yT=.47+.42,rA=envR(y+yT)*.98,dy=yT-.47,dz=rA-r,len=Math.hypot(dy,dz);const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,len,5),new THREE.MeshBasicMaterial({color:0xe9c46a}));st.position.set(0,.47+dy/2,r+dz/2);st.rotation.x=Math.atan2(dz,dy);hold.add(st);
+   const hk=new THREE.Mesh(new THREE.TorusGeometry(.04,.012,6,12),new THREE.MeshBasicMaterial({color:0xe9c46a}));hk.position.set(0,.49,r);hold.add(hk)}
+  const c=new THREE.Group();c.position.z=r;c.rotation.x=-.05;
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(.74,.93),new THREE.MeshBasicMaterial({map:cardTex(w.title,k),transparent:true}));
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(.74,.93),new THREE.MeshBasicMaterial({map:bt,transparent:true}));b.rotation.y=Math.PI;
   c.add(f,b);hold.add(c);g.add(hold);tagIt(c,{k:'card',i:k});c.userData.ph=Math.random()*6;cards.push(c)});
  return g}
 
@@ -911,6 +921,7 @@ function startProtest(){if(!ready3d||battle||sled||mode==='protest'||mode==='pen
 function endProtest(){protT.forEach(clearTimeout);protT=[];houses.forEach(h=>h.userData.win.pop=0);focus=-1;clearBubbles();zoomTree(false)}
 document.getElementById('probtn').onclick=()=>{closeWhat();startProtest()};
 function closeWhat(){document.getElementById('whatm').classList.remove('open');document.getElementById('whatbtn').setAttribute('aria-expanded','false')}
+document.getElementById('enter').addEventListener('click',()=>setTimeout(()=>document.querySelector('.whatw').classList.add('show'),30000+Math.random()*15000));
 document.getElementById('whatbtn').onclick=e=>{e.stopPropagation();const m=document.getElementById('whatm'),o=!m.classList.contains('open');m.classList.toggle('open',o);e.currentTarget.setAttribute('aria-expanded',o)};
 addEventListener('pointerdown',e=>{if(!e.target.closest('.whatw'))closeWhat()},true);
 
