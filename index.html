@@ -812,18 +812,18 @@ const SLED_TALK={
  ride:[['a','უიიი!'],['b','უფრო სწრაფად!'],['a','ფრთხილად, ნაძვი!'],['b','ვფრინავთ!'],['a','ეს საუკეთესო დღეა!'],['b','მუხრუჭი სადაა?!']],
  fall:[[['b','ჰაჰაჰა! თოვლი ყველგანაა!'],['a','კიდევ ერთხელ?']],[['a','ვინ გადააბრუნა ციგა?!'],['b','შენ!'],['a','არა, შენ!']],[['b','ყური გამეყინა!'],['a','სამაგიეროდ, რა მაგარი იყო!']]]};
 const HILL={cz:25.5,R:9,cy:-2,sy:.6,bz:13.2};
-let me=-1,sled=null,pickCb=null,fallIx=0;try{const v=sessionStorage.getItem('village-me');if(v!==null&&HOUSES[+v])me=+v}catch(e){}
+let me=-1,sled=null,pickCb=null,fallIx=0;try{const v=localStorage.getItem('village-me');if(v!==null&&HOUSES[+v])me=+v}catch(e){}
 const who=i=>(HOUSES[i]&&HOUSES[i].who)||'';
 function meChip(){const t=me>=0?`შენ ხარ: ${who(me)} · შეცვლა`:'ვინ ხარ შენ? აირჩიე';document.getElementById('mechip').textContent=t;document.getElementById('mechip2').textContent=t}
 function openPick(cb){pickCb=cb||null;document.getElementById('plist').innerHTML=HOUSES.map((h,i)=>`<button data-i="${i}" class="${i===me?'on':''}">${esc(h.who)}</button>`).join('');document.getElementById('pick').classList.add('show')}
-document.getElementById('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=+b.dataset.i;try{sessionStorage.setItem('village-me',me)}catch(_){}document.getElementById('pick').classList.remove('show');meChip();const cb=pickCb;pickCb=null;if(cb)cb()});
+document.getElementById('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=+b.dataset.i;try{localStorage.setItem('village-me',me)}catch(_){}document.getElementById('pick').classList.remove('show');meChip();const cb=pickCb;pickCb=null;if(cb)cb()});
 document.getElementById('pick').addEventListener('click',e=>{if(e.target.id==='pick'){document.getElementById('pick').classList.remove('show');pickCb=null}});
 document.getElementById('mechip').onclick=()=>openPick();document.getElementById('mechip2').onclick=()=>openPick();meChip();
 {const box=document.getElementById('inames'),en=document.getElementById('enter');const POS=[[65,36],[44,61],[86,61],[36,87],[65,87],[94,87],[27,113],[65,113],[103,113]];box.innerHTML=HOUSES.map((h,i)=>{const [x,y]=POS[i%POS.length];return `<button data-i="${i}" class="${i===me?'on':''}" style="left:${(x/130*100).toFixed(1)}%;top:${(y/150*100).toFixed(1)}%;--d:${(.15+i*.12).toFixed(2)}s">${esc(h.who)}</button>`}).join('');en.disabled=false;
  document.getElementById('intro').addEventListener('click',e=>{if(!e.target.closest('#enter')||me>=0)return;e.stopPropagation();e.preventDefault();
   const pk=document.querySelector('#intro .ipick');pk.textContent='☝ ჯერ აირჩიე შენი სახელი ნაძვის ხეზე!';pk.classList.remove('warn');void pk.offsetWidth;pk.classList.add('warn');
   box.classList.remove('nudge');void box.offsetWidth;box.classList.add('nudge');ding(60,.06)},true);
- const choose=b=>{me=+b.dataset.i;try{sessionStorage.setItem('village-me',me)}catch(_){}[...box.children].forEach(x=>x.classList.toggle('on',x===b));en.disabled=false;const pk=document.querySelector('#intro .ipick');pk.classList.remove('warn');pk.textContent='დააჭირე შენს სახელს და წამო';meChip()};
+ const choose=b=>{me=+b.dataset.i;try{localStorage.setItem('village-me',me)}catch(_){}[...box.children].forEach(x=>x.classList.toggle('on',x===b));en.disabled=false;const pk=document.querySelector('#intro .ipick');pk.classList.remove('warn');pk.textContent='დააჭირე შენს სახელს და წამო';meChip()};
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(TYPES[+b.dataset.i]==='boss'&&!bossOk)return askPin(()=>choose(b));choose(b)})}
 function groundY(z){const d=HILL.R*HILL.R-(z-HILL.cz)**2;const h=d>0?HILL.cy+HILL.sy*Math.sqrt(d):-9;return Math.max(0,h)+.36*Math.exp(-(((z-HILL.bz)/.7)**2))}
 const slopeAt=z=>(groundY(z+.05)-groundY(z-.05))/.1;
@@ -973,7 +973,7 @@ let allMsgsOff=null;function subAllMsgs(){try{if(allMsgsOff)allMsgsOff()}catch(e
  if(uid){try{db.doc('msgs/'+uid).onSnapshot(sn=>{mine=sn&&sn.exists?[...(((sn.data()||{}).items)||[])]:[];refreshLetters()},()=>{})}catch(e){}}
  subAllMsgs();if(FB&&bossOk)fbBoss()}catch(e){dbState='off'}})();
 const letter=document.getElementById('letter'),wall=document.getElementById('wall');
-function openLetter(){if(me<0)return openPick(openLetter);const lf=document.getElementById('lfrom');lf.textContent='გამომგზავნი: '+who(me);const b=document.createElement('button');b.textContent='შეცვლა';b.onclick=()=>{letter.classList.remove('show');openPick(openLetter)};lf.append(' ',b);document.getElementById('lst').textContent='';letter.classList.add('show');clearTimeout(backT);setTimeout(()=>document.getElementById('ltxt').focus(),300)}
+function openLetter(){if(me<0)return openPick(openLetter);const lf=document.getElementById('lfrom');lf.textContent='გამომგზავნი: '+who(me);document.getElementById('lst').textContent='';letter.classList.add('show');clearTimeout(backT);setTimeout(()=>document.getElementById('ltxt').focus(),300)}
 function closeLetter(){letter.classList.remove('show');if(mode==='house'){clearTimeout(backT);backT=setTimeout(leaveHouse,9000)}}
 async function sendLetter(){const ta=document.getElementById('ltxt'),st=document.getElementById('lst'),txt=ta.value.trim();if(!txt){st.textContent='ჯერ დაწერე რამე :)';return}const from=me>=0?who(me):'მეზობელი';
  if(dbState==='on'&&uid){try{st.textContent='იგზავნება…';const ref=db.doc('msgs/'+uid);const snap=await ref.get();const old=snap.exists?[...(((snap.data()||{}).items)||[])]:[];old.push({from,text:txt.slice(0,600),t:Date.now()});await ref.set({items:old.slice(-20)});
@@ -1009,15 +1009,15 @@ document.getElementById('whatbtn').onclick=e=>{e.stopPropagation();const m=docum
 addEventListener('pointerdown',e=>{if(!e.target.closest('.whatw'))closeWhat()},true);
 
 /* ---- boss code ---- */
-let bossOk=false;try{bossOk=sessionStorage.getItem('village-boss')==='1'}catch(e){}
+let bossOk=false;try{bossOk=localStorage.getItem('village-boss')==='1'}catch(e){}
 const PIN_HASH='7d2c435abef751fa1e55a74d4513374795e0cd0dcbbb383412614f72cd61c8d7';
 async function pinHash(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('village-boss:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return v==='1414'?PIN_HASH:''}}
 let pinCb=null;const pinEl=document.getElementById('pin');
 function askPin(cb){pinCb=cb;document.getElementById('pinin').value='';document.getElementById('pinst').textContent='';pinEl.classList.add('show');setTimeout(()=>document.getElementById('pinin').focus(),200)}
-async function tryPin(){const v=document.getElementById('pinin').value.trim();if(await pinHash(v)===PIN_HASH){bossOk=true;try{sessionStorage.setItem('village-boss','1')}catch(e){}fbBoss();pinEl.classList.remove('show');const f=pinCb;pinCb=null;if(f)f()}else{const st=document.getElementById('pinst');st.textContent='კოდი არასწორია';document.querySelector('#pin .pcard').classList.remove('warn');void pinEl.offsetWidth;document.querySelector('#pin .pcard').classList.add('warn')}}
+async function tryPin(){const v=document.getElementById('pinin').value.trim();if(await pinHash(v)===PIN_HASH){bossOk=true;try{localStorage.setItem('village-boss','1')}catch(e){}fbBoss();pinEl.classList.remove('show');const f=pinCb;pinCb=null;if(f)f()}else{const st=document.getElementById('pinst');st.textContent='კოდი არასწორია';document.querySelector('#pin .pcard').classList.remove('warn');void pinEl.offsetWidth;document.querySelector('#pin .pcard').classList.add('warn')}}
 document.getElementById('pinok').onclick=tryPin;document.getElementById('pincancel').onclick=()=>{pinEl.classList.remove('show');pinCb=null};
 document.getElementById('pinin').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
-if(me>=0&&TYPES[me]==='boss'&&!bossOk){me=-1;try{sessionStorage.removeItem('village-me')}catch(e){}}
+if(me>=0&&TYPES[me]==='boss'&&!bossOk){me=-1;try{localStorage.removeItem('village-me')}catch(e){}}
 
 /* ---- team selfie ---- */
 let photo=null;
