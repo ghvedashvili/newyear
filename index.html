@@ -643,6 +643,47 @@ function houseExtras(g,t,i){const L=LOOKS[i]||{};
   g.scale.setScalar(1.2)}
  if(L.baby){const bw=new THREE.Mesh(new THREE.TorusGeometry(.12,.04,6,14),lam(0xff8fb8));g.add(at(bw,-.7,.95,1.16))}
  if(L.newbie){[[1.6,.2,.9,.42],[1.75,.55,.75,.32],[-1.75,.2,.6,.36]].forEach(([x,y,z,s])=>{const b=box(s,s*.8,s,lam(0xc49a62));b.position.set(x,y+s*.4-.2,z);b.rotation.y=x;g.add(b);g.add(at(box(s*1.01,.04,.08,lam(0xe8d4a8)),x,y+s*.8-.18,z))});}}
+
+/* ---- winter props by the houses + payment terminal by the tree ---- */
+function buildSledProp(){const g=new THREE.Group(),wd=lam(0xb5562b),rn=lam(0x8a2a22);
+ for(let k=0;k<4;k++)g.add(at(box(.5,.035,.12,wd),0,.22,-.27+k*.18));
+ [-1,1].forEach(s=>{g.add(at(box(.04,.18,.04,rn),s*.2,.12,-.25));g.add(at(box(.04,.18,.04,rn),s*.2,.12,.25));const r=box(.035,.035,.78,rn);r.position.set(s*.2,.03,0);g.add(r);const tip=new THREE.Mesh(new THREE.TorusGeometry(.09,.018,6,12,Math.PI),rn);tip.rotation.y=Math.PI/2;tip.position.set(s*.2,.12,.39);tip.rotation.z=0;g.add(tip)});
+ const rope=new THREE.Mesh(new THREE.TorusGeometry(.16,.012,5,16,Math.PI),lam(0xf2c14e));rope.rotation.x=-Math.PI/2;rope.position.set(0,.13,.46);g.add(rope);return g}
+function buildSanta(){const g=new THREE.Group(),red=lam(0xc8323c),wh=lam(0xffffff),skin2=new THREE.MeshLambertMaterial({color:0xf2c9a0,emissive:0x4a3428});
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.24,.36,.75,16),red);body.position.y=.55;g.add(body);
+ g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.365,.37,.07,16),wh),0,.2,0));g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.3,.31,.07,16),lam(0x1d1512)),0,.55,0));g.add(at(box(.09,.08,.02,lam(0xf2c14e)),0,.55,.3));
+ [-1,1].forEach(s=>{const ar=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,.42,10),red);ar.position.set(s*.3,.68,.05);ar.rotation.z=s*.35;g.add(ar);g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),wh),s*.38,.48,.08));g.add(at(box(.12,.12,.2,lam(0x1d1512)),s*.12,.03,.04))});
+ const hd=new THREE.Group();hd.position.y=1.12;g.add(hd);hd.add(new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),skin2));
+ const br=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),wh);br.scale.set(1,1.05,.7);hd.add(at(br,0,-.14,.07));const ms=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),wh);ms.scale.set(1.6,.5,.6);hd.add(at(ms,0,-.03,.18));
+ hd.add(at(new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),lam(0xe88a7a)),0,.0,.2));[-1,1].forEach(s=>hd.add(at(new THREE.Mesh(new THREE.SphereGeometry(.024,8,6),bas(0x2a1d17)),s*.07,.06,.17)));
+ const hat=new THREE.Mesh(new THREE.ConeGeometry(.19,.4,14),red);hat.position.set(0,.27,-.02);hat.rotation.z=-.25;hd.add(hat);hd.add(at(new THREE.Mesh(new THREE.TorusGeometry(.18,.045,8,18),wh),0,.1,0));hd.children[hd.children.length-1].rotation.x=Math.PI/2;hd.add(at(new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),wh),.1,.45,-.02));
+ const bag=new THREE.Mesh(new THREE.SphereGeometry(.26,12,10),lam(0x7a5230));bag.scale.set(1,1.1,.9);bag.position.set(-.42,.32,-.22);g.add(bag);return g}
+function buildSnowman(){const g=new THREE.Group(),sn=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x2a3340});
+ [[.38,.36],[.28,.92],[.2,1.34]].forEach(([r,y])=>g.add(at(new THREE.Mesh(new THREE.SphereGeometry(r,16,12),sn),0,y,0)));
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.04,.2,8),lam(0xf08a24));nose.rotation.x=Math.PI/2;g.add(at(nose,0,1.33,.26));
+ [-1,1].forEach(s=>{g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.025,6,5),bas(0x1d1512)),s*.07,1.4,.18));const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.015,.5,5),lam(0x5b3a26));st.position.set(s*.42,1.0,0);st.rotation.z=s*-1.0;g.add(st)});
+ [0,1,2].forEach(k=>g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.03,6,5),bas(0x1d1512)),0,.82+k*.12,.27)));
+ const sc=new THREE.Mesh(new THREE.TorusGeometry(.19,.05,8,18),lam(0xc8323c));sc.rotation.x=Math.PI/2;g.add(at(sc,0,1.16,0));
+ g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.03,16),lam(0x1d1512)),0,1.5,0));g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.22,16),lam(0x1d1512)),0,1.62,0));return g}
+function buildSkis(){const g=new THREE.Group();[[-.12,0x2f6fb5],[.12,0x2f6fb5]].forEach(([x,c])=>{const sk=box(.09,1.6,.03,lam(c));sk.position.set(x,.8,0);sk.rotation.x=-.18;g.add(sk);const tp=box(.09,.12,.03,lam(0xf2c14e));tp.position.set(x,1.55,-.14);tp.rotation.x=-.5;g.add(tp)});
+ [-1,1].forEach(s=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.3,6),lam(0x9aa3ad));p.position.set(.35+s*.08,.65,.05);p.rotation.z=s*.06;p.rotation.x=-.15;g.add(p);g.add(at(new THREE.Mesh(new THREE.TorusGeometry(.06,.01,5,12),lam(0x1d1512)),.35+s*.08,.1,.14))});return g}
+function buildShovel(){const g=new THREE.Group();const pile=new THREE.Mesh(new THREE.SphereGeometry(.45,14,10),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x2a3340}));pile.scale.set(1,.5,.9);g.add(pile);
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.1,8),lam(0x8a5a33));st.position.set(.1,.6,0);st.rotation.z=-.35;g.add(st);g.add(at(box(.2,.04,.04,lam(0x1d1512)),.29,1.1,0));
+ const bl=box(.32,.36,.03,lam(0xc8323c));bl.position.set(-.06,.18,.05);bl.rotation.z=-.35;bl.rotation.x=-.4;g.add(bl);return g}
+const PROPS=['snowman','skis','santa','shovel','santa','snowman','skis','shovel','santa'];
+function addWinterProps(g,i){const sl=buildSledProp();sl.position.set(-1.65,0,1.35);sl.rotation.y=.5;g.add(sl);
+ const kind=PROPS[i%PROPS.length],p=kind==='santa'?buildSanta():kind==='snowman'?buildSnowman():kind==='skis'?buildSkis():buildShovel();
+ if(kind==='skis'){p.position.set(1.55,0,.9);p.rotation.y=-.3}else{p.position.set(1.75,0,1.25);p.rotation.y=-.45}p.scale.setScalar(kind==='santa'?.95:1);g.add(p)}
+let termG=null;const TERM_LINES=['ბალანსი: 0.00 ₾ — ხელფასამდე ცოტაც მოითმინე 😅','ჩარიცხვა მიღებულია: ბოსის მადლობა ×1000 ✓','ტერმინალი ისვენებს. სცადე 2027 წელს! 🎄','ბონუსი დამუშავების პროცესშია… ⏳','ფონდის ფული? ჯერ არ შემოსულა 🙈'];let termK=0;
+function buildTerminal(){const g=new THREE.Group(),body=lam(0x2b3442),wh=lam(0xf3f5f7);
+ g.add(at(box(.8,.12,.6,lam(0x1d232c)),0,.06,0));const b=box(.72,1.45,.5,body);b.position.y=.84;g.add(b);
+ const scr=canvasTex(256,200,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2d6fd0');gr.addColorStop(1,'#163a7a');c.fillStyle=gr;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.font='700 34px "Noto Sans Georgian",sans-serif';c.fillText('სწრაფი',w/2,70);c.fillText('ჩარიცხვა',w/2,112);c.font='54px sans-serif';c.fillText('₾',w/2,178)});
+ const sp=new THREE.Mesh(new THREE.PlaneGeometry(.56,.44),new THREE.MeshBasicMaterial({map:scr}));sp.position.set(0,1.27,.262);g.add(sp);
+ g.add(at(box(.62,.52,.02,wh),0,1.27,.248));g.add(at(box(.4,.04,.04,lam(0x0d1117)),0,.92,.26));
+ for(let r=0;r<3;r++)for(let c2=0;c2<3;c2++)g.add(at(box(.07,.05,.02,wh),-.1+c2*.1,.78-r*.07,.255));
+ g.add(at(box(.28,.06,.05,lam(0x0d1117)),0,.5,.26));g.add(at(box(.74,.08,.52,lam(0x3a4658)),0,1.6,0));
+ const glow=new THREE.PointLight(0x6aa0ff,.6,3,2);glow.position.set(0,1.3,.6);g.add(glow);
+ const a=ROAD_A+Math.PI+.35,R=5.4;g.position.set(Math.sin(a)*R,0,Math.cos(a)*R);g.rotation.y=a;tagIt(g,{k:'term'});return g}
 const blk2=()=>bas(0x2a1d17);
 function buildHouse(i){let ridge=[0,3];const g=new THREE.Group(),t=TYPES[i]||'cottage',wall=lam(WALLS[i%8]);let top=3;
  const blob=new THREE.Mesh(new THREE.CircleGeometry(1.9,24),new THREE.MeshBasicMaterial({color:0x2a3a44,transparent:true,opacity:.22}));blob.rotation.x=-Math.PI/2;blob.position.y=.02;g.add(blob);
@@ -664,7 +705,7 @@ function buildHouse(i){let ridge=[0,3];const g=new THREE.Group(),t=TYPES[i]||'co
   const pr=new THREE.Mesh(new THREE.ConeGeometry(.85,.9,4),lam(0x4a4a56));pr.rotation.y=Math.PI/4;pr.position.set(1.0,4.85,-.2);g.add(pr);const ps=new THREE.Mesh(new THREE.ConeGeometry(.5,.55,4),lam(0xffffff));ps.rotation.y=Math.PI/4;ps.position.set(1.0,5.05,-.2);g.add(ps);
   [2.4,3.3,4.0].forEach(y=>{const m=bas(0x1a2530);const s=new THREE.Mesh(new THREE.PlaneGeometry(.14,.34),m);s.position.set(1.0,y,.31);g.add(s);winMats.push(m)});top=5.5;ridge=[-.5,2.7]}
  {const bk=new THREE.Group();bk.rotation.y=Math.PI;g.add(bk);const z=t==='balcony'||t==='boss'?1.05:t==='tower'?.95:1.1,x=t==='tower'?.5:0;windowAt(bk,x-.0,1.0,z,.7,.5);if(t==='balcony'||t==='boss')windowAt(bk,0,2.3,z,.8,.55)}
- houseExtras(g,t,i);
+ houseExtras(g,t,i);addWinterProps(g,i);
  const NH=HOUSES.length,a=i/NH*Math.PI*2+Math.PI/NH,R=12;g.position.set(Math.sin(a)*R,0,Math.cos(a)*R);g.rotation.y=a+Math.PI;g.userData.top=top;{const t=who(i);const nl=labelSprite(t);nl.material.depthTest=false;nl.renderOrder=10;g.add(nl);const sc=g.scale.x;g.userData.nameL={s:nl,far:new THREE.Vector3(ridge[0],top+1.05,0),near:new THREE.Vector3(ridge[0],ridge[1]+.32,0),fs:(t.length>8?4.8:3.9)/sc,ns:1.7/sc};nl.position.copy(g.userData.nameL.far);nl.scale.set(g.userData.nameL.fs,g.userData.nameL.fs/4,1)}tagIt(g,{k:'house',i});return g}
 
 function buildScenery(){const ground=new THREE.Mesh(new THREE.CircleGeometry(190,96),lam(0xe6eef3));ground.rotation.x=-Math.PI/2;W.add(ground);
@@ -710,7 +751,7 @@ function init3d(){try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha
  scene.add(new THREE.HemisphereLight(0xbfd0ff,0x24343a,.85));const moon=new THREE.DirectionalLight(0xdbe6ff,.55);moon.position.set(-12,22,10);scene.add(moon);
  W=new THREE.Group();scene.add(W);const warm=new THREE.PointLight(0xffb45a,1.3,16,1.5);warm.position.set(0,3.2,0);W.add(warm);
  ROAD_A=(6.5/HOUSES.length)*Math.PI*2+Math.PI/HOUSES.length;RD=new THREE.Vector3(Math.sin(ROAD_A),0,Math.cos(ROAD_A));RL=new THREE.Vector3(Math.cos(ROAD_A),0,-Math.sin(ROAD_A));
- buildScenery();buildHill();buildAbonVillage();treeGroup=buildTree();W.add(treeGroup);
+ buildScenery();buildHill();buildAbonVillage();treeGroup=buildTree();W.add(treeGroup);termG=buildTerminal();W.add(termG);
  PEOPLE.forEach((p,i)=>{const g=buildGift(i,p.name);gifts.push(g);W.add(g)});
  for(let i=0;i<HOUSES.length;i++){const h=buildHouse(i);houses.push(h);W.add(h)}
  size3d();addEventListener('resize',size3d);ready3d=true;requestAnimationFrame(frame);return true}
@@ -724,6 +765,7 @@ cv.addEventListener('pointercancel',()=>dragging=false);
 function pick(x,y){if(!ready3d)return;if(!userMuted&&!playing){try{play()}catch(_){}}
  ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,cam);const hit=ray.intersectObjects(clickables,false)[0];const d=hit&&hit.object.userData.hit;
  if(!d||mode==='sled'||mode==='battle'||mode==='protest'||mode==='pend'||mode==='photo'){if(y<innerHeight*.5)firework(x,y);return}
+ if(d.k==='term'){ding(72,.06);toast('💳',' '+TERM_LINES[termK++%TERM_LINES.length]);return}
  if(d.k==='gift'){if(mode==='over')return zoomTree(true);return guardGift(d.i)}
  if(d.k==='house'){if(mode==='house'&&focus===d.i){say(d.i);clearTimeout(backT);backT=setTimeout(leaveHouse,7000)}else focusHouse(d.i);return}
  if(mode==='over')return zoomTree(true);
@@ -1025,7 +1067,7 @@ function startPhoto(){if(!ready3d||battle||sled||photo)return;if(!userMuted&&!pl
  const f=document.getElementById('fade');f.textContent='ბოსი გუნდურ სელფის იღებს… 📸';f.classList.add('show');document.getElementById('hud').classList.add('small');document.getElementById('back').classList.add('show');document.getElementById('hint').classList.add('off');
  const T=[];photo={T,men:[],D:null};const P=photo;const at2=(fn,ms)=>T.push(setTimeout(()=>{if(photo===P)fn()},ms));
  at2(()=>{const cp=cam.position.clone();W.worldToLocal(cp);cp.y=0;if(cp.length()<.1)cp.set(0,0,1);P.D=cp.normalize();P.L=new THREE.Vector3(P.D.z,0,-P.D.x);const L2=P.L,face=Math.atan2(P.D.x,P.D.z);
-  gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=false}));
+  gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=false}));if(termG)termG.visible=false;
   const boss=TYPES.indexOf('boss'),others=HOUSES.map((h,i)=>i).filter(i=>i!==boss);
   const rows=[[5.55,.5,[-1.0,-.34,.34,1.0]],[6.3,.1,[-1.32,-.66,.66,1.32]]];let k=0;P.rowsW=[[],[]];
   const riser=new THREE.Mesh(new THREE.SphereGeometry(1,24,12),lam(0xffffff));riser.scale.set(1.9,.55,.75);riser.position.copy(P.D.clone().multiplyScalar(5.55));riser.position.y=0;riser.rotation.y=face;W.add(riser);P.riser=riser;
@@ -1052,7 +1094,7 @@ function snapPhoto(P){const S=900;const hid=[P.phone,P.arm,P.boss&&P.boss.userDa
 async function savePhoto(){const P=photo;if(!P||!P.url)return;const name='chveni-gundi-2026.jpg';
  try{const blob=await (await fetch(P.url)).blob();const dl=window.claude&&typeof window.claude.use==='function'?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});toast('💾','ფოტო შენახულია!');return}}catch(e){}
  try{const a=document.createElement('a');a.href=P.url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('💾','ფოტო ჩამოიტვირთა!')}catch(e){toast('📸','ფოტოს შესანახად დიდხანს დააჭირე სურათს')}}
-function cleanPhoto(){const P=photo;if(!P)return;if(P.light)W.remove(P.light);(P.bokeh||[]).forEach(o=>W.remove(o));if(P.riser2)W.remove(P.riser2);gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=true}));P.T.forEach(clearTimeout);P.men.forEach(w=>W.remove(w));if(P.riser)W.remove(P.riser);photo=null;clearBubbles();document.getElementById('polar').classList.remove('show');document.getElementById('fade').classList.remove('show')}
+function cleanPhoto(){const P=photo;if(!P)return;if(P.light)W.remove(P.light);(P.bokeh||[]).forEach(o=>W.remove(o));if(P.riser2)W.remove(P.riser2);gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=true}));if(termG)termG.visible=true;P.T.forEach(clearTimeout);P.men.forEach(w=>W.remove(w));if(P.riser)W.remove(P.riser);photo=null;clearBubbles();document.getElementById('polar').classList.remove('show');document.getElementById('fade').classList.remove('show')}
 function endPhoto(){cleanPhoto();zoomTree(false)}
 document.getElementById('photobtn').onclick=startPhoto;document.getElementById('psave').onclick=savePhoto;document.getElementById('phome').onclick=endPhoto;document.getElementById('pagain').onclick=()=>{cleanPhoto();startPhoto()};
 
