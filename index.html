@@ -1224,26 +1224,34 @@ function endDine(){cleanDine();zoomTree(false)}
 document.getElementById('dinebtn').onclick=startDine;
 
 /* ---- "მოდი ყველამ ვიმღეროთ" — karaoke in the yard with the team song ---- */
-const SING_EST=345;
-const SING=(()=>{const C=[];let t=0;const add=(who,lines,per,gap)=>{lines.forEach(x=>{C.push({t,who,txt:x});t+=per});t+=gap||0};
- t=9.5;add('all',['სალამი ყველას! ახალი წელი მოდის!','გილოცავთ! 🎉'],2.6,.5);
- add('boss',['ზოგს ხელფასი ადარდებს,','ზოგი გეგმავს შვებულებას,','ვიღაც უზის ფასდაკლებებს,','ზოგიც აბავს დასვენებას.'],3.5,.6);
- add('boss',['ყველას ძაან კარგად გიცნობთ,','ვიცი თქვენი ამბები,','ვერასდროს ვერ მომიშორებთ,','წელსაც დაგებედებით!'],3.5,.6);
- const intro=(txt,who,lines)=>{add('boss',[txt],2.2);add(who,lines,4.8,.6)},cho=(lines)=>add('all',lines,4.8,.6);
- intro('მიდი აბა თეკო!','თეკო',['ბოოს, ყავა დალიე?','მგონი ჩაიც გაგიცივდა!','საჭმელი მაინც შეჭამე,','გარეთ ხომ არ შეგცივდა?']);
- intro('მოდი ლაშა მოდი!','ლაშა',['ერთი კითხვა არ მასვენებს —','ხელფასს მოგვიმატებენ?','თუ ფასდაკლებებს ჩავუჯდე,','თქვენ რას გამოიმეტებთ?']);
- cho(['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','ბონუსებიც იქნებაა!']);
- intro('აბა ყარალა!','ყარალა',['მე ხან ბიულეტენზე ვარ,','ხან სკოლაშია ზეიმი,','ბოს, წელს მოვიხოდები','და მეც გამოვსწორდები!']);
- intro('მიდიი კაჭოოო!','კაჭო',['ხვალ და ზეგ მე არ ვიქნები,','ბილეთს იღებს თიკუნა,','ალბათ ევროპისკენ წავალთ,','მე, მარეხი და თიკუნა!']);
- cho(['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ბევრსაც ვიმხიარულებთ','და ბოსიც გამოჯანმრთელდება!']);
- intro('მიდი, ახლა შენ, ნათი!','ნათელა',['ფონდის ფული ჩარიცხეთ?','რამე ხომ არ გვჭირდება?','სადმე ხომ არ გავიაროთ?','ხალხო, ნუ გეძინებათ!']);
- intro('მაროოო! აბა, რას გვეტყვი?','მარია',['შვებულებებს შევყურებ,','დახარჯვა მენანება,','ბოსი კი ისე მიყურებს,','ალბათ შემეტენებაა!']);
- cho(['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','და ბონუსებიც იქნება!']);
- intro('ახლა თიკო!','თიკო',['რა ვქნა ბოოს წელსაც ვერ ვნახე','ჩემი მოსაწონი ბიჭი','თუმცა წინ მთელი წელი მაქვს','ბედი გამიღიმებს ვიცი']);
- intro('ჩვენი დევდოც აქ არის!','დევდო',['კიდევ ცოტაც გაუძელით,','მეც მალე დავბრუნდები,','თქვენთან მხიარულებას','არც მე გამოვაკლდები!']);
- add('final',['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','ბონუსებიც იქნებაა!','შვებულებაც დამტკიცდება,','ვიღაც პირადითაც წავა,','ბევრსაც ვიმხიარულებთ და','ბოსიც გამოჯანმრთელდებაა!'],4.8,.8);
- add('boss',['გილოცავთ ახალ წელს!','ბედნიერებას, ბევრ ფულს,','ულევ მოგზაურობას და','ბევრ პოზიტიურ დღეს გისურვებთ!'],3.2,.4);
- add('final',['გილოცავთ ახალ წელს! 🎆'],4);C.push({t:t+1,who:'end',txt:''});return C})();
+const SING_EST=222;
+const SING=(()=>{const C=[],sec=(t0,t1,who,lines)=>{const n=lines.length,step=(t1-t0)/n;lines.forEach((x,k)=>C.push({t:t0+k*step,who,txt:x}))};
+ sec(3.3,10.4,'all',['სალამი ყველას! ახალი წელი მოდის!','გილოცავთ! 🎉']);
+ sec(10.4,20.2,'boss',['ზოგს ხელფასი ადარდებს,','ზოგი გეგმავს შვებულებას,','ვიღაც უზის ფასდაკლებებს,','ზოგიც აბავს დასვენებას.']);
+ sec(20.2,30.3,'boss',['ყველას ძაან კარგად გიცნობთ,','ვიცი თქვენი ამბები,','ვერასდროს ვერ მომიშორებთ,','წელსაც დაგებედებით!']);
+ sec(30.3,32.9,'boss',['მიდი აბა თეკო!']);
+ sec(32.9,41.4,'თეკო',['ბოოს, ყავა დალიე?','მგონი ჩაიც გაგიცივდა!','საჭმელი მაინც შეჭამე,','გარეთ ხომ არ შეგცივდა?']);
+ sec(41.4,44.2,'boss',['მოდი ლაშა მოდი!']);
+ sec(44.2,54.0,'ლაშა',['ერთი კითხვა არ მასვენებს —','ხელფასს მოგვიმატებენ?','თუ ფასდაკლებებს ჩავუჯდე,','თქვენ რას გამოიმეტებთ?']);
+ sec(54.0,65.5,'all',['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','ბონუსებიც იქნებაა!']);
+ sec(65.5,72.9,'boss',['აბა ყარალა!']);
+ sec(72.9,82.0,'ყარალა',['მე ხან ბიულეტენზე ვარ,','ხან სკოლაშია ზეიმი,','ბოს, წელს მოვიხოდები','და მეც გამოვსწორდები!']);
+ sec(82.0,84.0,'boss',['მიდიი კაჭოოო!']);
+ sec(84.0,94.0,'კაჭო',['ხვალ და ზეგ მე არ ვიქნები,','ბილეთს იღებს თიკუნა,','ალბათ ევროპისკენ წავალთ,','მე, მარეხი და თიკუნა!']);
+ sec(94.0,104.7,'all',['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ბევრსაც ვიმხიარულებთ','და ბოსიც გამოჯანმრთელდება!']);
+ sec(104.7,112.9,'boss',['მიდი, ახლა შენ, ნათი!']);
+ sec(112.9,121.9,'ნათელა',['ფონდის ფული ჩარიცხეთ?','რამე ხომ არ გვჭირდება?','სადმე ხომ არ გავიაროთ?','ხალხო, ნუ გეძინებათ!']);
+ sec(121.9,124.6,'boss',['მაროოო! აბა, რას გვეტყვი?']);
+ sec(124.6,134.7,'მარია',['შვებულებებს შევყურებ,','დახარჯვა მენანება,','ბოსი კი ისე მიყურებს,','ალბათ შემეტენებაა!']);
+ sec(134.7,144.7,'all',['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','და ბონუსებიც იქნება!']);
+ sec(144.7,146.4,'boss',['ახლა თიკო!']);
+ sec(146.4,156.2,'თიკო',['რა ვქნა ბოოს წელსაც ვერ ვნახე','ჩემი მოსაწონი ბიჭი','თუმცა წინ მთელი წელი მაქვს','ბედი გამიღიმებს ვიცი']);
+ sec(156.2,158.6,'boss',['ჩვენი დევდოც აქ არის!']);
+ sec(158.6,168.2,'დევდო',['კიდევ ცოტაც გაუძელით,','მეც მალე დავბრუნდები,','თქვენთან მხიარულებას','არც მე გამოვაკლდები!']);
+ sec(168.2,177.7,'final',['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','ბონუსებიც იქნებაა!']);
+ sec(177.7,190.3,'final',['შვებულებაც დამტკიცდება,','ვიღაც პირადითაც წავა,','ბევრსაც ვიმხიარულებთ და','ბოსიც გამოჯანმრთელდებაა!']);
+ sec(190.3,200.1,'boss',['გილოცავთ ახალ წელს!','ბედნიერებას, ბევრ ფულს,','ულევ მოგზაურობას და','ბევრ პოზიტიურ დღეს გისურვებთ!']);
+ sec(200.1,204.5,'final',['გილოცავთ ახალ წელს! 🎆']);C.push({t:205.5,who:'end',txt:''});return C})();
 function addMic(w){const ch=w.userData.ch,m=new THREE.Group();const hd=new THREE.Mesh(new THREE.SphereGeometry(.042,10,8),lam(0x3a3f47));hd.position.y=.09;m.add(hd);m.add(new THREE.Mesh(new THREE.CylinderGeometry(.018,.013,.16,8),lam(0x15171b)));
  const hn=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshLambertMaterial({color:0xf2c9a0,emissive:0x6a4a38}));hn.position.y=-.06;m.add(hn);m.position.set(.13,-.2,.17);m.rotation.x=-.5;m.rotation.z=.25;ch.add(m);w.userData.mic=m}
 function karaoke(txt,lbl){const k=document.getElementById('karaoke');if(!txt){k.classList.remove('show');return}k.textContent='';const b=document.createElement('b');b.textContent=lbl;const sp=document.createElement('span');sp.textContent=txt;k.append(b,sp);k.classList.add('show')}
@@ -1259,9 +1267,9 @@ function startSing(){if(!ready3d||battle||sled||photo||dine)return;closeWhat();c
   const s2=slot(i);w.userData.slot=s2;w.userData.path=[new THREE.Vector3(Math.sin(ah)*8.6,0,Math.cos(ah)*8.6),s2];w.userData.onArrive=()=>{w.userData.face=i===boss?face-1.0:face};W.add(w);D.men.push(w)});
  D.byI=i=>D.men.find(w=>w.userData.i===i);
  const spot=new THREE.Mesh(new THREE.CircleGeometry(.42,28),new THREE.MeshBasicMaterial({color:0xfff0a8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));spot.rotation.x=-Math.PI/2;spot.position.y=.03;W.add(spot);D.spot=spot;D.extra=[spot]}
-function singNow(D){const a=song;if(a&&a.dataset.want==='1'&&!a.paused&&a.currentTime>0){const dur=isFinite(a.duration)&&a.duration>60?a.duration:SING_EST;return a.currentTime*SING_EST/dur}return (performance.now()-D.t0)/1000*1.5}
+function singNow(D){const a=song;if(a&&a.dataset.want==='1'&&!a.paused&&a.currentTime>0){D.live=true;return a.currentTime}if(D.live&&a&&a.dataset.want==='1')return a.currentTime;return (performance.now()-D.t0)/1000*1.2}
 function stepSing(D,dt,t){if(D.phase!=='yard')return;const now=singNow(D),boss=TYPES.indexOf('boss');
- while(D.ci<SING.length&&SING[D.ci].t<=now){const c=SING[D.ci++],nx=SING[D.ci],durMs=Math.max(2200,((nx?nx.t:c.t+4)-c.t)*1000*(song&&!song.paused&&isFinite(song.duration)?song.duration/SING_EST:1));
+ while(D.ci<SING.length&&SING[D.ci].t<=now){const c=SING[D.ci++],nx=SING[D.ci],durMs=Math.min(5200,Math.max(2200,((nx?nx.t:c.t+4)-c.t)*1000-150));
   if(c.who==='end'){D.phase='done';singEnd(D);break}
   clearBubbles();const prev=D.cur;
   if(c.who==='all'||c.who==='final'){D.cur=-1;karaoke(c.txt,c.who==='final'?'🎶 ყველა ერთად':'🎶 ყველა');if(c.who==='final'&&Math.random()<.6){const r=R3.domElement.getBoundingClientRect();firework(r.width*(.2+Math.random()*.6),r.height*(.12+Math.random()*.25))}}
