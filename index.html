@@ -60,6 +60,10 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 .throw small{margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:700}
 .throw small:empty{display:none}
 .mechip{border:0;background:#0b1713cc;color:#d9cdb6;font-size:13px;padding:5px 12px;border-radius:99px}
+.karaoke{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:31;min-width:min(78vw,380px);max-width:min(92vw,460px);background:#fffaf0f2;color:#2a1d17;border-radius:18px;padding:9px 16px 11px;text-align:center;box-shadow:0 8px 24px #0006;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.karaoke.show{opacity:1;transform:translate(-50%,0)}
+.karaoke b{display:block;font-size:12px;color:var(--red)}
+.karaoke span{font:800 18px/1.35 "Noto Sans Georgian",sans-serif}
 .chatfab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;box-shadow:0 8px 24px #0009,inset 0 -4px 0 #8a1f27;transition:opacity .3s,transform .2s;touch-action:manipulation}
 .chatfab.off{opacity:0;pointer-events:none;transform:scale(.6)}
 .chatfab small{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#f2c14e;color:#2a1d17;font:800 13px/22px sans-serif}
@@ -167,7 +171,7 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
   <h1>დაატრიალე სოფელი,<br>აირჩიე სახლი ან ნაძვის ხე</h1>
   <button class="mechip hudchip" id="mechip2">ვინ ხარ შენ? აირჩიე</button>
   <div class="whatw"><button class="batbtn pro" id="whatbtn" aria-expanded="false">✦ რა ვქნათ?</button>
-   <div class="whatm" id="whatm"><button class="mitem" id="probtn">🏢 წამო, სხვა ოფისებს დავადგეთ!</button><button class="mitem" id="batbtn">❄ წამო, აბონენტებს დავადგეთ!</button><button class="mitem" id="dinebtn">🍽 სადმე ხომ არ დავსხდეთ?</button><button class="mitem" id="photobtn">📸 გუნდური ფოტო — ბოსის სელფი</button><button class="mitem" id="boardbtn">🏆 ვინ ლიდერობს?</button></div></div>
+   <div class="whatm" id="whatm"><button class="mitem" id="probtn">🏢 წამო, სხვა ოფისებს დავადგეთ!</button><button class="mitem" id="batbtn">❄ წამო, აბონენტებს დავადგეთ!</button><button class="mitem" id="singbtn">🎤 მოდი ყველამ ვიმღეროთ</button><button class="mitem" id="dinebtn">🍽 სადმე ხომ არ დავსხდეთ?</button><button class="mitem" id="photobtn">📸 გუნდური ფოტო — ბოსის სელფი</button><button class="mitem" id="boardbtn">🏆 ვინ ლიდერობს?</button></div></div>
   <p class="cdl" id="cdl" hidden>2027 წლამდე დარჩა</p>
   <div class="cd" id="cd" hidden>
     <div><b id="cdd">–</b><span>დღე</span></div>
@@ -191,7 +195,7 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 <div class="pick" id="board" role="dialog" aria-modal="true" aria-labelledby="bth"><div class="pcard"><h3 id="bth">🏆 სოფლის რეკორდები</h3><div id="blist"></div><button class="throw" id="bclose">დახურვა</button></div></div>
 <button class="chatfab" id="chatfab" aria-label="სოფლის ჩატი">💬<small id="chatbadge"></small></button>
 <div class="chatp" id="chatp" role="dialog" aria-modal="true" aria-labelledby="chh"><div class="chatc"><div class="chhd"><h3 id="chh">💬 სოფლის ჩატი</h3><button class="chclr" id="chclear" hidden>🗑 გასუფთავება</button><button class="chx" id="chclose" aria-label="დახურვა">✕</button></div><div class="chlist" id="chlist" aria-live="polite"></div><p class="chnote" id="chnote"></p><form class="chform" id="chform"><input id="chin" maxlength="300" autocomplete="off" placeholder="დაწერე რამე…" aria-label="შეტყობინება"><button class="chsend" id="chsend" aria-label="გაგზავნა">➤</button></form></div></div>
-<div class="toast" id="toast" role="status"></div>
+<div class="karaoke" id="karaoke" aria-live="polite"></div><div class="toast" id="toast" role="status"></div>
 <div class="pick" id="letter" role="dialog" aria-modal="true" aria-labelledby="lth"><div class="pcard"><h3 id="lth">წერილი ბოსს</h3><p class="lfrom" id="lfrom"></p><textarea id="ltxt" maxlength="600" placeholder="მადლობა, სურვილი ან იდეა 2027-ისთვის…"></textarea><p class="lst" id="lst"></p><div class="lrow"><button class="throw sl" id="lsend">ჩააგდე ყუთში ✉</button><button class="throw" id="lcancel">გაუქმება</button></div><p class="lnote">წერილს მხოლოდ ბოსი წაიკითხავს. სხვა მეზობლები მას ვერ ნახავენ.</p></div></div>
 <div class="pick" id="wall" role="dialog" aria-modal="true" aria-labelledby="wth"><div class="pcard"><h3 id="wth">შენი წერილები ბოსს</h3><div id="wlist"></div><button class="throw" id="wclose">დახურვა</button></div></div>
 
@@ -1161,7 +1165,7 @@ function buildInterior(){const g=new THREE.Group();g.position.set(0,-60,0);W.add
  const dl=new THREE.PointLight(0xff4fd8,0,6,2);dl.position.set(1.1,2.4,-5.2);g.add(dl);
  g.userData={seats,headSeat,tiles,ball,cands,cake,dl,tree:tr,df};return g}
 function dineCamGoals(p){const D=dine;if(!D)return;const t=performance.now();
- if(D.phase==='yard'||D.phase==='out'){const C=D.C.clone(),q=D.C.clone().add(D.D.clone().multiplyScalar(D.phase==='out'?(p?5.2:4.4):(p?4.5:4.0)));q.y=p?3.1:2.6;C.y=1.0;W.localToWorld(q);W.localToWorld(C);goalPos.copy(q);goalTgt.copy(C)}
+ if(D.phase==='yard'||D.phase==='out'){const C=D.C.clone();if(D.kind==='sing'&&D.cur>=0){const sw=D.byI(D.cur);if(sw)C.lerp(sw.position,.35)}const q=D.C.clone().add(D.D.clone().multiplyScalar(D.phase==='out'?(p?5.2:4.4):(p?4.5:4.0)));q.y=p?3.1:2.6;C.y=1.0;W.localToWorld(q);W.localToWorld(C);goalPos.copy(q);goalTgt.copy(C)}
  else if(D.phase==='walk'){const c=new THREE.Vector3();let n=0;D.men.forEach(w=>{if(w.visible){c.add(w.position);n++}});if(n)c.multiplyScalar(1/n);const door=restG.userData.door,fw=door.clone().sub(c);fw.y=0;const dist=fw.length();fw.normalize();const q=c.clone().addScaledVector(fw,-(p?6.5:5.5));q.y=p?4.2:3.4;const tg=c.clone().addScaledVector(fw,Math.min(dist,3));tg.y=1;W.localToWorld(q);W.localToWorld(tg);goalPos.copy(q);goalTgt.copy(tg)}
  else if(D.phase==='in'){const g=dineIG,foc=D.foc||new THREE.Vector3(0,.7,-2.2),q=new THREE.Vector3(foc.x*.35,p?3.0:2.5,foc.z+(p?6.8:5.8)),tg=foc.clone();g.localToWorld(q);g.localToWorld(tg);goalPos.copy(q);goalTgt.copy(tg)}}
 function startDine(){if(!ready3d||battle||sled||photo||dine)return;closeWhat();songStart();clearBubbles();setActs(false);clearTimeout(backT);
@@ -1198,7 +1202,7 @@ function dineAct(act,w){const D=dine,u=dineIG.userData;
   ds.forEach((m,k)=>{const n=ds.length,a=k/n*Math.PI*2,r=k%2?.95:.55,tgt=new THREE.Vector3(dfp.x+Math.sin(a)*r,0,dfp.z+Math.cos(a)*r*.75);D.at3(()=>{if(m.userData.sit)standUp(m);m.userData.dancing=false;m.userData.path=[tgt];m.userData.onArrive=()=>{m.userData.dancing=true;m.userData.face=0}},k<2?0:900+k*250)})}
  if(act==='story'){const fl=document.getElementById('flash');D.at3(()=>{if(fl){fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}ding(90,.06)},900)}
  if(act==='cake'){D.cakeT=performance.now()}}
-function stepDine(dt,t){const D=dine;if(!D)return;stepWalkers(D.men.filter(w=>!w.userData.sit),dt,t);
+function stepDine(dt,t){const D=dine;if(!D)return;stepWalkers(D.men.filter(w=>!w.userData.sit),dt,t);if(D.kind==='sing'){stepSing(D,dt,t);return}
  if(D.phase==='walk'&&D.men.every(w=>!w.visible||!w.userData.path.length))D.goIn();
  const u=dineIG&&dineIG.userData;if(u&&D.phase==='in'){u.cands.forEach((c,k)=>{c.scale.set(1+Math.sin(t*.02+k)*.15,1.6+Math.sin(t*.031+k*2)*.3,1)});
   if(D.dance){u.ball.rotation.y+=.03*dt;u.dl.intensity=1.4+Math.sin(t*.01)*.6;u.dl.color.setHSL((t*.0003)%1,.8,.6);u.tiles.forEach((m,k)=>m.color.setHSL(((t*.0004)+k*.13)%1,.85,.5+.15*Math.sin(t*.008+k)))}
@@ -1214,10 +1218,65 @@ function exitDine(){const D=dine;if(!D)return;D.men.forEach(w=>dineIG.remove(w))
  D.at3(()=>{clearBubbles();document.getElementById('hint').textContent='ყველა სახლისკენ…';D.men.forEach(w=>{const i=w.userData.i,hp=houses[i].position,ah=Math.atan2(hp.x,hp.z),p=w.position,a0=Math.atan2(p.x,p.z),d2=angDelta(a0,ah),r0=Math.max(8,Math.min(9.5,Math.hypot(p.x,p.z)-2)),P=[],n=Math.max(1,Math.ceil(Math.abs(d2)/.35));
   for(let q=1;q<=n;q++){const a=a0+d2*q/n;P.push(new THREE.Vector3(Math.sin(a)*r0,0,Math.cos(a)*r0))}P.push(new THREE.Vector3(Math.sin(ah)*10.6,0,Math.cos(ah)*10.6));w.userData.face=null;w.userData.spd=.14+Math.random()*.03;w.userData.path=P;w.userData.onArrive=()=>{w.visible=false}});
   mode='over';goals();D.at3(()=>endDine(),7000)},ms+900)}
-function cleanDine(){const D=dine;if(!D)return;songStop();D.T.forEach(clearTimeout);D.men.forEach(w=>{if(w.parent)w.parent.remove(w)});dine=null;clearBubbles();gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=true}));
+function cleanDine(){const D=dine;if(!D)return;songStop();karaoke('');(D.extra||[]).forEach(o=>{if(o.parent)o.parent.remove(o)});D.T.forEach(clearTimeout);D.men.forEach(w=>{if(w.parent)w.parent.remove(w)});dine=null;clearBubbles();gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=true}));
  if(dineIG){const u=dineIG.userData;u.cake.scale.setScalar(.001);u.dl.intensity=0}if(typeof sc!=='undefined'&&sc.style)sc.style.opacity='';document.getElementById('fade').classList.remove('show')}
 function endDine(){cleanDine();zoomTree(false)}
 document.getElementById('dinebtn').onclick=startDine;
+
+/* ---- "მოდი ყველამ ვიმღეროთ" — karaoke in the yard with the team song ---- */
+const SING_EST=345;
+const SING=(()=>{const C=[];let t=0;const add=(who,lines,per,gap)=>{lines.forEach(x=>{C.push({t,who,txt:x});t+=per});t+=gap||0};
+ t=9.5;add('all',['სალამი ყველას! ახალი წელი მოდის!','გილოცავთ! 🎉'],2.6,.5);
+ add('boss',['ზოგს ხელფასი ადარდებს,','ზოგი გეგმავს შვებულებას,','ვიღაც უზის ფასდაკლებებს,','ზოგიც აბავს დასვენებას.'],3.5,.6);
+ add('boss',['ყველას ძაან კარგად გიცნობთ,','ვიცი თქვენი ამბები,','ვერასდროს ვერ მომიშორებთ,','წელსაც დაგებედებით!'],3.5,.6);
+ const intro=(txt,who,lines)=>{add('boss',[txt],2.2);add(who,lines,4.8,.6)},cho=(lines)=>add('all',lines,4.8,.6);
+ intro('მიდი აბა თეკო!','თეკო',['ბოოს, ყავა დალიე?','მგონი ჩაიც გაგიცივდა!','საჭმელი მაინც შეჭამე,','გარეთ ხომ არ შეგცივდა?']);
+ intro('მოდი ლაშა მოდი!','ლაშა',['ერთი კითხვა არ მასვენებს —','ხელფასს მოგვიმატებენ?','თუ ფასდაკლებებს ჩავუჯდე,','თქვენ რას გამოიმეტებთ?']);
+ cho(['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','ბონუსებიც იქნებაა!']);
+ intro('აბა ყარალა!','ყარალა',['მე ხან ბიულეტენზე ვარ,','ხან სკოლაშია ზეიმი,','ბოს, წელს მოვიხოდები','და მეც გამოვსწორდები!']);
+ intro('მიდიი კაჭოოო!','კაჭო',['ხვალ და ზეგ მე არ ვიქნები,','ბილეთს იღებს თიკუნა,','ალბათ ევროპისკენ წავალთ,','მე, მარეხი და თიკუნა!']);
+ cho(['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ბევრსაც ვიმხიარულებთ','და ბოსიც გამოჯანმრთელდება!']);
+ intro('მიდი, ახლა შენ, ნათი!','ნათელა',['ფონდის ფული ჩარიცხეთ?','რამე ხომ არ გვჭირდება?','სადმე ხომ არ გავიაროთ?','ხალხო, ნუ გეძინებათ!']);
+ intro('მაროოო! აბა, რას გვეტყვი?','მარია',['შვებულებებს შევყურებ,','დახარჯვა მენანება,','ბოსი კი ისე მიყურებს,','ალბათ შემეტენებაა!']);
+ cho(['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','და ბონუსებიც იქნება!']);
+ intro('ახლა თიკო!','თიკო',['რა ვქნა ბოოს წელსაც ვერ ვნახე','ჩემი მოსაწონი ბიჭი','თუმცა წინ მთელი წელი მაქვს','ბედი გამიღიმებს ვიცი']);
+ intro('ჩვენი დევდოც აქ არის!','დევდო',['კიდევ ცოტაც გაუძელით,','მეც მალე დავბრუნდები,','თქვენთან მხიარულებას','არც მე გამოვაკლდები!']);
+ add('final',['ახალი წელი შემოდის,','ყველაფერი კარგად იქნება,','ხელფასიც გაიზრდება,','ბონუსებიც იქნებაა!','შვებულებაც დამტკიცდება,','ვიღაც პირადითაც წავა,','ბევრსაც ვიმხიარულებთ და','ბოსიც გამოჯანმრთელდებაა!'],4.8,.8);
+ add('boss',['გილოცავთ ახალ წელს!','ბედნიერებას, ბევრ ფულს,','ულევ მოგზაურობას და','ბევრ პოზიტიურ დღეს გისურვებთ!'],3.2,.4);
+ add('final',['გილოცავთ ახალ წელს! 🎆'],4);C.push({t:t+1,who:'end',txt:''});return C})();
+function addMic(w){const ch=w.userData.ch,m=new THREE.Group();const hd=new THREE.Mesh(new THREE.SphereGeometry(.042,10,8),lam(0x3a3f47));hd.position.y=.09;m.add(hd);m.add(new THREE.Mesh(new THREE.CylinderGeometry(.018,.013,.16,8),lam(0x15171b)));
+ const hn=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshLambertMaterial({color:0xf2c9a0,emissive:0x6a4a38}));hn.position.y=-.06;m.add(hn);m.position.set(.13,-.2,.17);m.rotation.x=-.5;m.rotation.z=.25;ch.add(m);w.userData.mic=m}
+function karaoke(txt,lbl){const k=document.getElementById('karaoke');if(!txt){k.classList.remove('show');return}k.textContent='';const b=document.createElement('b');b.textContent=lbl;const sp=document.createElement('span');sp.textContent=txt;k.append(b,sp);k.classList.add('show')}
+function startSing(){if(!ready3d||battle||sled||photo||dine)return;closeWhat();clearBubbles();setActs(false);clearTimeout(backT);songStart();
+ const T=[];const D={T,men:[],phase:'yard',kind:'sing',ci:0,cur:-1,t0:performance.now()};dine=D;const at3=(fn,ms)=>T.push(setTimeout(()=>{if(dine===D)fn()},ms));D.at3=at3;
+ const cp=cam.position.clone();W.worldToLocal(cp);cp.y=0;if(cp.length()<.1)cp.set(0,0,1);D.D=cp.normalize();D.L=new THREE.Vector3(D.D.z,0,-D.D.x);D.C=D.D.clone().multiplyScalar(5.0);
+ mode='dine';focus=-1;vel=0;document.getElementById('hud').classList.add('small');document.getElementById('back').classList.add('show');const hn=document.getElementById('hint');hn.textContent='🎤 ყველამ ვიმღეროთ!';hn.classList.remove('off');
+ {const f=document.getElementById('fade');f.textContent='მოდი ყველამ ვიმღეროთ! 🎤';f.classList.add('show');at3(()=>f.classList.remove('show'),1900)}
+ gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=false}));
+ const boss=TYPES.indexOf('boss'),others=HOUSES.map((h,i)=>i).filter(i=>i!==boss),face=Math.atan2(D.D.x,D.D.z);D.face=face;
+ const slot=(i)=>{if(i===boss)return D.C.clone().addScaledVector(D.L,.8).addScaledVector(D.D,1.3);const k=others.indexOf(i),n=others.length,lat=(k-(n-1)/2)*.5-.3,dz=(k%2?-.42:.1)-Math.abs(lat)*.12;return D.C.clone().addScaledVector(D.L,lat).addScaledVector(D.D,dz)};
+ HOUSES.forEach((h,i)=>{const w=buildWalker(i,null,true),hp=houses[i].position,ah=Math.atan2(hp.x,hp.z);addMic(w);w.position.set(Math.sin(ah)*10.4,0,Math.cos(ah)*10.4);w.rotation.y=ah+Math.PI;w.userData.i=i;w.userData.spd=.12+Math.random()*.03;
+  const s2=slot(i);w.userData.slot=s2;w.userData.path=[new THREE.Vector3(Math.sin(ah)*8.6,0,Math.cos(ah)*8.6),s2];w.userData.onArrive=()=>{w.userData.face=i===boss?face-1.0:face};W.add(w);D.men.push(w)});
+ D.byI=i=>D.men.find(w=>w.userData.i===i);
+ const spot=new THREE.Mesh(new THREE.CircleGeometry(.42,28),new THREE.MeshBasicMaterial({color:0xfff0a8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));spot.rotation.x=-Math.PI/2;spot.position.y=.03;W.add(spot);D.spot=spot;D.extra=[spot]}
+function singNow(D){const a=song;if(a&&a.dataset.want==='1'&&!a.paused&&a.currentTime>0){const dur=isFinite(a.duration)&&a.duration>60?a.duration:SING_EST;return a.currentTime*SING_EST/dur}return (performance.now()-D.t0)/1000*1.5}
+function stepSing(D,dt,t){if(D.phase!=='yard')return;const now=singNow(D),boss=TYPES.indexOf('boss');
+ while(D.ci<SING.length&&SING[D.ci].t<=now){const c=SING[D.ci++],nx=SING[D.ci],durMs=Math.max(2200,((nx?nx.t:c.t+4)-c.t)*1000*(song&&!song.paused&&isFinite(song.duration)?song.duration/SING_EST:1));
+  if(c.who==='end'){D.phase='done';singEnd(D);break}
+  clearBubbles();const prev=D.cur;
+  if(c.who==='all'||c.who==='final'){D.cur=-1;karaoke(c.txt,c.who==='final'?'🎶 ყველა ერთად':'🎶 ყველა');if(c.who==='final'&&Math.random()<.6){const r=R3.domElement.getBoundingClientRect();firework(r.width*(.2+Math.random()*.6),r.height*(.12+Math.random()*.25))}}
+  else{karaoke('');const i=ixOf(c.who);D.cur=i;const w=D.byI(i);if(w)speak(i,'🎤 '+c.txt,0,w.userData.ch,null,durMs)}
+  if(prev!==D.cur){const pw=prev>=0&&D.byI(prev);if(pw&&pw.userData.slot&&!pw.userData.path.length){pw.userData.path=[pw.userData.slot.clone()];pw.userData.onArrive=()=>{pw.userData.face=prev===boss?D.face-1.0:D.face}}
+   const cw=D.cur>=0&&D.byI(D.cur);if(cw&&cw.userData.slot&&D.cur!==boss){cw.userData.path=[cw.userData.slot.clone().addScaledVector(D.D,.6)];cw.userData.onArrive=()=>{cw.userData.face=D.face}}}}
+ const cw=D.cur>=0&&D.byI(D.cur),sp=D.spot;if(cw){sp.position.x+=(cw.position.x-sp.position.x)*.2;sp.position.z+=(cw.position.z-sp.position.z)*.2;sp.material.opacity+=(.55-sp.material.opacity)*.1}else{const c=D.C;sp.position.x+=(c.x-sp.position.x)*.1;sp.position.z+=(c.z-sp.position.z)*.1;sp.material.opacity+=((D.ci>2?.28:0)-sp.material.opacity)*.1;sp.scale.setScalar(sp.scale.x+((D.ci>2?4.2:1)-sp.scale.x)*.05)}if(cw)sp.scale.setScalar(sp.scale.x+(1-sp.scale.x)*.1);
+ const allSing=D.cur<0&&D.ci>2,fin=D.ci>0&&SING[D.ci-1]&&SING[D.ci-1].who==='final';
+ D.men.forEach(w=>{const u=w.userData;if(u.moving||u.path.length)return;const solo=u.i===D.cur,amp=solo?1:(allSing?(fin?1:.6):.25),sp2=solo||fin?.012:.008;
+  u.ch.rotation.z=Math.sin(t*.005+u.ph)*.07*amp;w.position.y=Math.abs(Math.sin(t*sp2+u.ph))*(solo||fin?.09:.03)*amp;if(u.mic)u.mic.rotation.x=-.5+Math.sin(t*.01+u.ph)*.08*amp})}
+function singEnd(D){karaoke('');clearBubbles();const r=R3.domElement.getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>firework(r.width*(.2+Math.random()*.6),r.height*(.12+Math.random()*.25)),k*350);try{confetti()}catch(_){}
+ D.at3(()=>{D.spot.material.opacity=0;document.getElementById('hint').textContent='ყველა სახლისკენ…';D.men.forEach(w=>{const i=w.userData.i,hp=houses[i].position,ah=Math.atan2(hp.x,hp.z),p=w.position,a0=Math.atan2(p.x,p.z),d2=angDelta(a0,ah),r0=Math.max(7,Math.min(9.5,Math.hypot(p.x,p.z))),P=[],n=Math.max(1,Math.ceil(Math.abs(d2)/.35));
+  for(let q=1;q<=n;q++){const a=a0+d2*q/n;P.push(new THREE.Vector3(Math.sin(a)*r0,0,Math.cos(a)*r0))}P.push(new THREE.Vector3(Math.sin(ah)*10.6,0,Math.cos(ah)*10.6));w.userData.face=null;w.userData.spd=.14+Math.random()*.03;w.userData.path=P;w.userData.onArrive=()=>{w.visible=false}});
+  mode='over';goals();songStop();D.at3(()=>endDine(),7000)},3500)}
+document.getElementById('singbtn').onclick=startSing;
 
 /* ---- village records: hits, throws, sled runs ---- */
 const myStats={thrown:0,sled:0,hits:{},since:Date.now()};let statsAll=null,statT,resetT=0;
