@@ -380,7 +380,7 @@ const WISHES = [
 /* სოფლის მცხოვრებლები: talk = სახლში (ორივე ფრაზას ამბობს), hit = გუნდა რომ მოხვდება,
    sled = ციგაობაზე [გზაში, წაქცევის შემდეგ], raid = აბონენტებთან [ბრძოლის დასაწყისში, ბოლოს] */
 const HOUSES = [
-  {who:'კაჭო',   talk:['აუუუუ, რა სილამაზეააააა, მოიცა, გავსთორავ.','არ მცალია, თიკუნამ დაჯავშნა სასტუმრო და ლიკუნას ველოდები, უნდა გამომიაროს!'],
+  {who:'კაჭო',   talk:['აუუუუ, რა სილამაზეააააა, მოიცა, გავსთორავ.','არ მცალია, თიკუნამ დაჯავშნა სასტუმრო და მარეხს ველოდები, უნდა გამომიაროს!'],
                   sled:['Можно побыстрее?','თიკუნა მეგონე, რანაირად სრიალებ?'],
                   raid:['სტოლბასთან მე მოვარტყიი!','თვალში შესაცემად დავბომბეთ!'], hit:['ვაი! ახლა მეც!','ჰიჰი, კიდევ!','არ მომხვდა! …კარგი, მომხვდა.']},
   {who:'ნათელა', talk:['რას მიყურებ, გამოუშვი ფონდის ფული?','იცოდეთ, რომ მომენატრებით…!'], hit:['ჩემი ვეფხვის ტყავი!','სტილი გამიფუჭე!','მაინც ლამაზი ვარ.'],
@@ -927,7 +927,7 @@ document.getElementById('home').onclick=endSled;
 /* ---- snowball raid on the subscribers ---- */
 /* აბონენტების სოფელზე თავდასხმის ფრაზები */
 const RAID={march:['წიინ, ჩემო გუნდოოო!','აბონენტებო, მოვდივართ!','ჰოოოო!','გუნდები მზადაა!'],fire:'ესროლეთ! ❄',
- abOut:['აუუ, როგორ მეზიზღებიიიი!','ამწე კალათა მოიყვანეეთ!','სულ შხამად შეგერგოთ ჩემი 10 ლარი!','ბოლო დროს მაგრა ურევთ უკვე!'],
+ abOut:['აუუ, როგორ მეზიზღებიიიი!','ამწე კალათა მოიყვანეეთ!','სულ შხამად შეგერგოთ ჩემი 10 ლარი!','ბოლო დროს მაგრა ურევთ უკვე!','ნათიიი, ვერ მიცანი? დოლიძე ვარ, დოლიძე!'],
  abHit:['ვაი!','კიდევ!','ჰაჰა, ააცდინეთ!','ცივაა!'],teamHit:['მომხვდა!','უი!','ცივაა!','ჰაჰა!'],
  abEnd:['გილოცავთ ახალ წელს!','მადლობა, რომ მოხვედით!'],bossEnd:'აბონენტებო, გილოცავთ ახალ წელს! ✦',teamEnd:'ჰოოოო!'};
 const ABON_LOOKS=[{hat:'beanie',col:0xc8323c,shirt:0x3b6fb6},{hat:'santa',shirt:0x2f8f4e},{hat:'cap',col:0x4a4a56,shirt:0xc49a62,must:0x3a2320},{hat:'earmuffs',hair:0x6b3f22,col:0x6cc6ff,shirt:0xf2c14e},{hat:'bun',hair:0x2a1a12,shirt:0x8a4fb0},{hat:'papakha',col:0x2a2523,shirt:0x7a2a2f,beard:0x4a3426},{hat:'pigtails',hair:0xd2401e,col:0xffffff,shirt:0x24704a,scale:.85},{hat:'long',hair:0xe2b65c,shirt:0xff8fb8}];
@@ -954,8 +954,8 @@ function stepWalkers(arr,dt,t){for(const g of arr){const u=g.userData;if(u.path.
 function headPos(w){const v=new THREE.Vector3();w.userData.ch.getWorldPosition(v);v.y+=.1;return v}
 function wThrow(w,to,data){const u=w.userData;u.throwT=14;const from=new THREE.Vector3();u.ch.userData.hand.getWorldPosition(from);from.y+=.25;const dist=from.distanceTo(to);launch(from,to,Object.assign({dur:.7+dist*.04,arc:1.2+dist*.12,quiet:true},data))}
 function battleHit(b){burst(b.e,true);if(Math.random()<.35)noiseHit('thump');const B=battle;if(!B)return;
- if(b.kind==='bat'){if(b.house)b.house.userData.shake=1;if(b.abon&&Math.random()<.12)speak(b.abon.userData.key,rnd(RAID.abHit),0,b.abon.userData.ch,'აბონენტი')}
- if(b.kind==='abt'&&b.walker&&!(HOUSES[b.walker.userData.i]||{}).raid&&Math.random()<.12)speak(b.walker.userData.i,rnd(RAID.teamHit),0,b.walker.userData.ch)}
+ if(b.kind==='bat'){if(b.house)b.house.userData.shake=1;if(b.abon&&Math.random()<.12&&performance.now()>(B.talkUntil||0))speak(b.abon.userData.key,rnd(RAID.abHit),0,b.abon.userData.ch,'აბონენტი')}
+ if(b.kind==='abt'&&b.walker&&!(HOUSES[b.walker.userData.i]||{}).raid&&Math.random()<.12&&performance.now()>(B.talkUntil||0))speak(b.walker.userData.i,rnd(RAID.teamHit),0,b.walker.userData.ch)}
 function slotOf(i){const boss=TYPES.indexOf('boss');if(i===boss)return RL.clone().multiplyScalar(0);const order=HOUSES.map((h,k)=>k).filter(k=>k!==boss),j=order.indexOf(i);const row=j<4?0:1,lat=row?[-1.95,-.65,.65,1.95][j-4]:[-2.6,-1.3,1.3,2.6][j];return RL.clone().multiplyScalar(lat).addScaledVector(RD,row?-1.5:0)}
 function bt(f,ms){const B=battle;const id=setTimeout(()=>{if(battle===B)f()},ms);B.timers.push(id);return id}
 function startBattle(){if(!ready3d||battle)return;if(!userMuted&&!playing){try{play()}catch(_){}}snowGeos();setActs(false);clearTimeout(backT);live.forEach(o=>{clearTimeout(o.t);clearTimeout(o.s);o.el.remove()});live.clear();
@@ -964,19 +964,20 @@ function startBattle(){if(!ready3d||battle)return;if(!userMuted&&!playing){try{p
  HOUSES.forEach((h,i)=>{const w=buildWalker(i),hp=houses[i].position,ah=Math.atan2(hp.x,hp.z);w.position.set(Math.sin(ah)*10.4,0,Math.cos(ah)*10.4);w.rotation.y=ah+Math.PI;w.userData.i=i;
   const P=[new THREE.Vector3(Math.sin(ah)*8,0,Math.cos(ah)*8)],da=angDelta(ah,ROAD_A),n=Math.ceil(Math.abs(da)/.4);for(let k=1;k<=n;k++){const a=ah+da*k/n;P.push(new THREE.Vector3(Math.sin(a)*8,0,Math.cos(a)*8))}
   const sl=slotOf(i);P.push(G.clone().add(sl),BL.clone().add(sl));w.userData.path=P;W.add(w);B.team.push(w)});
- const boss=B.team[TYPES.indexOf('boss')];bt(()=>speak(boss.userData.i,RAID.march[0],0,boss.userData.ch),900);
- [2600,4600,6800].forEach((ms,k)=>bt(()=>{const w=rnd(B.team);speak(w.userData.i,RAID.march[1+k%3],0,w.userData.ch)},ms))}
+ const boss=B.team[TYPES.indexOf('boss')];bt(()=>speak(boss.userData.i,RAID.march[0],0,boss.userData.ch,null,2300),900);
+ [3300,5700,8100].forEach((ms,k)=>bt(()=>{clearBubbles();const w=rnd(B.team.filter(x=>x!==boss));speak(w.userData.i,RAID.march[1+k%3],0,w.userData.ch,null,2300)},ms))}
 function onLine(){const B=battle;B.phase='line';const face=Math.atan2(RD.x,RD.z);B.team.forEach(w=>w.userData.face=face);document.getElementById('hint').textContent='გუნდაობა აბონენტებთან!';
  const boss=B.team[TYPES.indexOf('boss')];speak(boss.userData.i,RAID.fire,0,boss.userData.ch);
  const rs=B.team.filter(w=>((HOUSES[w.userData.i]||{}).raid||[]).length),Q=[];[0,1].forEach(n=>rs.slice().sort(()=>Math.random()-.5).forEach(w=>{const L=HOUSES[w.userData.i].raid;if(L[n])Q.push([w,L[n]])}));
- Q.forEach(([w,txt],k)=>bt(()=>speak(w.userData.i,txt,0,w.userData.ch,null,1900),2600+k*1700));B.finAt=Math.max(14500,2600+Q.length*1700+1000);
+ const M=[];let ai=0;Q.forEach((q,k)=>{M.push(q);if(k%3===2&&ai<RAID.abOut.length)M.push(['ab',ai++])});while(ai<RAID.abOut.length)M.push(['ab',ai++]);const GAP=2400;
+ M.forEach((q,k)=>bt(()=>{clearBubbles();B.talkUntil=performance.now()+GAP;if(q[0]==='ab'){const a=B.ab[q[1]%Math.max(1,B.ab.length)];if(a)speak(a.userData.key,RAID.abOut[q[1]],0,a.userData.ch,'აბონენტი',GAP-150)}else speak(q[0].userData.i,q[1],0,q[0].userData.ch,null,GAP-150)},2600+k*GAP));B.finAt=Math.max(14500,2600+M.length*GAP+600);
  B.ints.push(setInterval(()=>{if(battle!==B||B.phase==='end')return;const w=rnd(B.team),out=B.ab.filter(a=>a.userData.ready);
   if(out.length&&Math.random()<.55){const a=rnd(out);wThrow(w,headPos(a),{kind:'bat',abon:a})}else{const h=rnd(abHouses);const v=new THREE.Vector3((Math.random()-.5)*.6,.8+Math.random()*.6,(Math.random()-.5)*.6);h.localToWorld(v);wThrow(w,v,{kind:'bat',house:h})}},330));
- bt(spawnAbon,1800);bt(finale,B.finAt||14500)}
+ bt(spawnAbon,1800);bt(finale,B.finAt||20000)}
 function spawnAbon(){const B=battle;const n=5+Math.floor(Math.random()*6),face=Math.atan2(-RD.x,-RD.z),BL=RD.clone().multiplyScalar(46);
  for(let k=0;k<n;k++)bt(()=>{const h=rnd(abHouses);const a=buildWalker(0,rnd(ABON_LOOKS));const door=new THREE.Vector3(-.28,0,.9);h.localToWorld(door);W.worldToLocal(door);a.position.copy(door);a.position.y=0;a.userData.key='ab'+k;a.userData.spd=.12+Math.random()*.04;
   const tgt=BL.clone().addScaledVector(RD,7+Math.random()*4).addScaledVector(RL,(Math.random()-.5)*11);a.userData.path=[tgt];a.userData.onArrive=()=>{a.userData.ready=true;a.userData.face=face};W.add(a);B.ab.push(a);h.userData.shake=1;
-  if(k<RAID.abOut.length)bt(()=>speak(a.userData.key,RAID.abOut[k],0,a.userData.ch,'აბონენტი',2600),300+k*900)},k*380);
+  },k*380);
  B.ints.push(setInterval(()=>{if(battle!==B||B.phase==='end')return;const out=B.ab.filter(a=>a.userData.ready);if(!out.length)return;const a=rnd(out),w=rnd(B.team);wThrow(a,headPos(w),{kind:'abt',walker:w})},520))}
 function finale(){const B=battle;B.phase='end';B.ints.forEach(clearInterval);B.ints=[];const boss=B.team[TYPES.indexOf('boss')];
  B.ab.slice(0,2).forEach((a,k)=>bt(()=>speak(a.userData.key,RAID.abEnd[k%2],0,a.userData.ch,'აბონენტი'),300+k*700));
@@ -1124,7 +1125,7 @@ function songStop(){const a=song;if(!a||a.dataset.want!=='1')return;a.dataset.wa
 
 /* ---- "სადმე ხომ არ დავსხდეთ?" — yard talk, restaurant, back out ---- */
 const DINE={
- yard:[['ნათელა','სადმე ხომ არ დავსხდეთ? 🥂'],['ნათელა','ბოოს, მენიუ ვნახოთ რა!'],['თიკო','როგორი ინტერიერია მანდ?'],['ყარალა','საცეკვაო ადგილი იქნება? გავშლით ხეელს?'],['კაჭო','აუუუ, მემგონი თიკუნა და ლიკუნა ჯავშნიან მაგ პერიოდში და არ ვიცი, მოვალ თუ არა…'],['თეკო','მე ვერ წამოვალ, არა მაქვს ხმაურის და აურზაურის ნერვები.'],['მარია','თქვენთან ვარ!'],['ლაშა','რამე სხვაც ხომ არ ვნახოთ?'],['ნათელა','წავედით, ადგილი დაჯავშნილია! 😉']],
+ yard:[['ნათელა','სადმე ხომ არ დავსხდეთ? 🥂'],['ნათელა','ბოოს, მენიუ ვნახოთ რა!'],['თიკო','როგორი ინტერიერია მანდ?'],['ყარალა','საცეკვაო ადგილი იქნება? გავშლით ხეელს?'],['კაჭო','აუუუ, მემგონი თიკუნა და მარეხი ჯავშნიან მაგ პერიოდში და არ ვიცი, მოვალ თუ არა…'],['თეკო','მე ვერ წამოვალ, არა მაქვს ხმაურის და აურზაურის ნერვები.'],['მარია','თქვენთან ვარ!'],['ლაშა','რამე სხვაც ხომ არ ვნახოთ?'],['ნათელა','წავედით, ადგილი დაჯავშნილია! 😉']],
  stay:[],
  inside:[['ლაშა','აპეტაიზერი რა აქვთ?'],['თიკო','ამ ნაძვის ხესთან სურათი გადავიღოთ რა! 📸','photo'],['ნათელა','ხომ არ ვიცეკვოთ? 💃','dance'],['ყარალა','ხომ არ ვიცეკვოთ? 💃',null,true],['ლაშა','საცეკვაოდ გვაქვს საქმე?'],['კაჭო','გავსთოროოოოოოთ! 📱','story'],['მარია','ნამცხვარი რა გაქვთ? 🍰','cake'],['ნათელა','ნამცხვარიც გვინდა!',null,true],['დევდო','ბავშვისთვის ერთი ნამცხვარი შემიფუთეთ რა!']],
  out:[['ყარალა','საქანელებზე ხომ არ წავიდეთ? 🎢'],['boss','წამო, წამო, ვნახოთ სადმე!']]};
@@ -1165,7 +1166,7 @@ function buildInterior(){const g=new THREE.Group();g.position.set(0,-60,0);W.add
  const dl=new THREE.PointLight(0xff4fd8,0,6,2);dl.position.set(1.1,2.4,-5.2);g.add(dl);
  g.userData={seats,headSeat,tiles,ball,cands,cake,dl,tree:tr,df};return g}
 function dineCamGoals(p){const D=dine;if(!D)return;const t=performance.now();
- if(D.phase==='yard'||D.phase==='out'){const C=D.C.clone();if(D.kind==='sing'&&D.cur>=0){const sw=D.byI(D.cur);if(sw)C.lerp(sw.position,.35)}const q=D.C.clone().add(D.D.clone().multiplyScalar(D.phase==='out'?(p?5.2:4.4):(p?4.5:4.0)));q.y=p?3.1:2.6;C.y=1.0;W.localToWorld(q);W.localToWorld(C);goalPos.copy(q);goalTgt.copy(C)}
+ if(D.phase==='yard'||D.phase==='out'){const C=D.C.clone();const q=D.C.clone().add(D.D.clone().multiplyScalar(D.phase==='out'?(p?5.2:4.4):(p?4.5:4.0)));q.y=p?3.1:2.6;C.y=1.0;W.localToWorld(q);W.localToWorld(C);goalPos.copy(q);goalTgt.copy(C)}
  else if(D.phase==='walk'){const c=new THREE.Vector3();let n=0;D.men.forEach(w=>{if(w.visible){c.add(w.position);n++}});if(n)c.multiplyScalar(1/n);const door=restG.userData.door,fw=door.clone().sub(c);fw.y=0;const dist=fw.length();fw.normalize();const q=c.clone().addScaledVector(fw,-(p?6.5:5.5));q.y=p?4.2:3.4;const tg=c.clone().addScaledVector(fw,Math.min(dist,3));tg.y=1;W.localToWorld(q);W.localToWorld(tg);goalPos.copy(q);goalTgt.copy(tg)}
  else if(D.phase==='in'){const g=dineIG,foc=D.foc||new THREE.Vector3(0,.7,-2.2),q=new THREE.Vector3(foc.x*.35,p?3.0:2.5,foc.z+(p?6.8:5.8)),tg=foc.clone();g.localToWorld(q);g.localToWorld(tg);goalPos.copy(q);goalTgt.copy(tg)}}
 function startDine(){if(!ready3d||battle||sled||photo||dine)return;closeWhat();songStart();clearBubbles();setActs(false);clearTimeout(backT);
@@ -1226,7 +1227,7 @@ document.getElementById('dinebtn').onclick=startDine;
 /* ---- "მოდი ყველამ ვიმღეროთ" — karaoke in the yard with the team song ---- */
 const SING_EST=222;
 const SING=(()=>{const C=[],sec=(t0,t1,who,lines)=>{const n=lines.length,step=(t1-t0)/n;lines.forEach((x,k)=>C.push({t:t0+k*step,who,txt:x}))};
- sec(3.3,10.4,'all',['სალამი ყველას! ახალი წელი მოდის!','გილოცავთ! 🎉']);
+ sec(3.3,10.4,'boss',['სალამი ყველას! ახალი წელი მოდის!','გილოცავთ! 🎉']);
  sec(10.4,20.2,'boss',['ზოგს ხელფასი ადარდებს,','ზოგი გეგმავს შვებულებას,','ვიღაც უზის ფასდაკლებებს,','ზოგიც აბავს დასვენებას.']);
  sec(20.2,30.3,'boss',['ყველას ძაან კარგად გიცნობთ,','ვიცი თქვენი ამბები,','ვერასდროს ვერ მომიშორებთ,','წელსაც დაგებედებით!']);
  sec(30.3,32.9,'boss',['მიდი აბა თეკო!']);
@@ -1273,13 +1274,13 @@ function stepSing(D,dt,t){if(D.phase!=='yard')return;const now=singNow(D),boss=T
   if(c.who==='end'){D.phase='done';singEnd(D);break}
   clearBubbles();const prev=D.cur;
   if(c.who==='all'||c.who==='final'){D.cur=-1;karaoke(c.txt,c.who==='final'?'🎶 ყველა ერთად':'🎶 ყველა');if(c.who==='final'&&Math.random()<.6){const r=R3.domElement.getBoundingClientRect();firework(r.width*(.2+Math.random()*.6),r.height*(.12+Math.random()*.25))}}
-  else{karaoke('');const i=ixOf(c.who);D.cur=i;const w=D.byI(i);if(w)speak(i,'🎤 '+c.txt,0,w.userData.ch,null,durMs)}
+  else{karaoke('');const i=ixOf(c.who);D.cur=i;const w=D.byI(i);if(w){D.anc=D.anc||{};let an=D.anc[i];if(!an){an=new THREE.Object3D();W.add(an);D.extra.push(an);D.anc[i]=an}const base=w.userData.slot?w.userData.slot.clone():w.position.clone();if(i!==boss&&w.userData.slot)base.addScaledVector(D.D,.6);an.position.set(base.x,.98*(w.userData.ch.parent?w.userData.ch.parent.scale.y:1),base.z);speak(i,'🎤 '+c.txt,0,an,null,durMs)}}
   if(prev!==D.cur){const pw=prev>=0&&D.byI(prev);if(pw&&pw.userData.slot&&!pw.userData.path.length){pw.userData.path=[pw.userData.slot.clone()];pw.userData.onArrive=()=>{pw.userData.face=prev===boss?D.face-1.0:D.face}}
    const cw=D.cur>=0&&D.byI(D.cur);if(cw&&cw.userData.slot&&D.cur!==boss){cw.userData.path=[cw.userData.slot.clone().addScaledVector(D.D,.6)];cw.userData.onArrive=()=>{cw.userData.face=D.face}}}}
  const cw=D.cur>=0&&D.byI(D.cur),sp=D.spot;if(cw){sp.position.x+=(cw.position.x-sp.position.x)*.2;sp.position.z+=(cw.position.z-sp.position.z)*.2;sp.material.opacity+=(.55-sp.material.opacity)*.1}else{const c=D.C;sp.position.x+=(c.x-sp.position.x)*.1;sp.position.z+=(c.z-sp.position.z)*.1;sp.material.opacity+=((D.ci>2?.28:0)-sp.material.opacity)*.1;sp.scale.setScalar(sp.scale.x+((D.ci>2?4.2:1)-sp.scale.x)*.05)}if(cw)sp.scale.setScalar(sp.scale.x+(1-sp.scale.x)*.1);
  const allSing=D.cur<0&&D.ci>2,fin=D.ci>0&&SING[D.ci-1]&&SING[D.ci-1].who==='final';
- D.men.forEach(w=>{const u=w.userData;if(u.moving||u.path.length)return;const solo=u.i===D.cur,amp=solo?1:(allSing?(fin?1:.6):.25),sp2=solo||fin?.012:.008;
-  u.ch.rotation.z=Math.sin(t*.005+u.ph)*.07*amp;w.position.y=Math.abs(Math.sin(t*sp2+u.ph))*(solo||fin?.09:.03)*amp;if(u.mic)u.mic.rotation.x=-.5+Math.sin(t*.01+u.ph)*.08*amp})}
+ D.men.forEach(w=>{const u=w.userData;if(u.moving||u.path.length)return;const solo=u.i===D.cur,amp=solo||allSing||fin?1:.7,sp2=.011;
+  u.ch.rotation.z=Math.sin(t*.005+u.ph)*.07*amp;w.position.y=Math.abs(Math.sin(t*sp2+u.ph))*(solo||fin?.13:.08)*amp;if(u.mic)u.mic.rotation.x=-.5+Math.sin(t*.01+u.ph)*.08*amp})}
 function singEnd(D){karaoke('');clearBubbles();const r=R3.domElement.getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>firework(r.width*(.2+Math.random()*.6),r.height*(.12+Math.random()*.25)),k*350);try{confetti()}catch(_){}
  D.at3(()=>{D.spot.material.opacity=0;document.getElementById('hint').textContent='ყველა სახლისკენ…';D.men.forEach(w=>{const i=w.userData.i,hp=houses[i].position,ah=Math.atan2(hp.x,hp.z),p=w.position,a0=Math.atan2(p.x,p.z),d2=angDelta(a0,ah),r0=Math.max(7,Math.min(9.5,Math.hypot(p.x,p.z))),P=[],n=Math.max(1,Math.ceil(Math.abs(d2)/.35));
   for(let q=1;q<=n;q++){const a=a0+d2*q/n;P.push(new THREE.Vector3(Math.sin(a)*r0,0,Math.cos(a)*r0))}P.push(new THREE.Vector3(Math.sin(ah)*10.6,0,Math.cos(ah)*10.6));w.userData.face=null;w.userData.spd=.14+Math.random()*.03;w.userData.path=P;w.userData.onArrive=()=>{w.visible=false}});
