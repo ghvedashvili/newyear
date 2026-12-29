@@ -100,6 +100,7 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 .sncard{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 4px #0002}
 .snhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.snhd b{font-size:17px}.snhd small{color:#8a7a6c;font-size:12px}
 .snbar{height:6px;border-radius:9px;background:#eee3cf;margin:6px 0 8px;overflow:hidden}.snbar i{display:block;height:100%;background:linear-gradient(90deg,#2f8f4e,#f2c14e)}
+.seenreset{margin-top:8px;border:0;border-radius:14px;background:#fde9e9;color:#b0201f;font:800 15px "Noto Sans Georgian",sans-serif;padding:12px}
 .snchips{display:flex;flex-wrap:wrap;gap:5px}.snc{font-size:12px;padding:3px 8px;border-radius:99px;background:#f1ece2;color:#a89a8a}.snc.on{background:#d9f0dd;color:#1f5f35;font-weight:700}
 .mitem.locked{opacity:.6}
 .chatfab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;box-shadow:0 8px 24px #0009,inset 0 -4px 0 #8a1f27;transition:opacity .3s,transform .2s;touch-action:manipulation}
@@ -235,7 +236,7 @@ h1{margin:0;font:900 clamp(21px,5vw,36px)/1.2 "Noto Sans Georgian",sans-serif;co
 <button class="chatfab" id="chatfab" aria-label="სოფლის ჩატი">💬<small id="chatbadge"></small></button>
 <div class="chatp" id="chatp" role="dialog" aria-modal="true" aria-labelledby="chh"><div class="chatc"><div class="chhd"><h3 id="chh">💬 სოფლის ჩატი</h3><button class="chclr" id="chclear" hidden>🗑 გასუფთავება</button><button class="chx" id="chclose" aria-label="დახურვა">✕</button></div><div class="chlist" id="chlist" aria-live="polite"></div><p class="chnote" id="chnote"></p><form class="chform" id="chform"><input id="chin" maxlength="300" autocomplete="off" placeholder="დაწერე რამე…" aria-label="შეტყობინება"><button class="chsend" id="chsend" aria-label="გაგზავნა">➤</button></form></div></div>
 <div class="karaoke" id="karaoke" aria-live="polite"></div><div class="wheel" id="wheel" role="dialog" aria-modal="true" aria-labelledby="whh"><div class="whc"><h3 id="whh">🎡 ბოსის ბორბალი</h3><p class="whs" id="whs"></p><div class="whw"><div class="whp" aria-hidden="true">▼</div><canvas id="whcv" width="600" height="600" aria-hidden="true"></canvas><button class="whgo" id="whgo">დაატრიალე!</button></div><div class="whnote" id="whnote" role="alertdialog" aria-labelledby="whnt"><p id="whnt">🎁 დაატრიალე ბორბალი და მიიღე საჩუქარი ბოსისგან!</p><button id="whnoteok">კარგი ✦</button></div><div class="whr" id="whr" aria-live="polite"><small>🎉 შენ მოიგე:</small><b id="whrt"></b><button class="whnext" id="whnext">მილოცვის გახსნა ✦</button></div></div></div>
-<div class="seenp" id="seenp" role="dialog" aria-modal="true" aria-labelledby="seenh"><div class="seenc"><div class="chhd"><h3 id="seenh">📋 ვინ რა ნახა</h3><button class="chx" id="seenclose" aria-label="დახურვა">✕</button></div><p class="chnote" id="seennote"></p><div class="seenlist" id="seenlist"></div></div></div>
+<div class="seenp" id="seenp" role="dialog" aria-modal="true" aria-labelledby="seenh"><div class="seenc"><div class="chhd"><h3 id="seenh">📋 ვინ რა ნახა</h3><button class="chx" id="seenclose" aria-label="დახურვა">✕</button></div><p class="chnote" id="seennote"></p><div class="seenlist" id="seenlist"></div><button class="seenreset" id="seenreset">🗑 ყველა მიღწევის განულება</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="pick" id="letter" role="dialog" aria-modal="true" aria-labelledby="lth"><div class="pcard"><h3 id="lth">წერილი ბოსს</h3><p class="lfrom" id="lfrom"></p><textarea id="ltxt" maxlength="600" placeholder="მადლობა, სურვილი ან იდეა 2027-ისთვის…"></textarea><p class="lst" id="lst"></p><div class="lrow"><button class="throw sl" id="lsend">ჩააგდე ყუთში ✉</button><button class="throw" id="lcancel">გაუქმება</button></div><p class="lnote">წერილს მხოლოდ ბოსი წაიკითხავს. სხვა მეზობლები მას ვერ ნახავენ.</p></div></div>
 <div class="pick" id="wall" role="dialog" aria-modal="true" aria-labelledby="wth"><div class="pcard"><h3 id="wth">შენი წერილები ბოსს</h3><div id="wlist"></div><button class="throw" id="wclose">დახურვა</button></div></div>
@@ -445,17 +446,17 @@ const HOUSES = [
                   raid:['სტოლბასთან მე მოვარტყიი!','თვალში შესაცემად დავბომბეთ!'], hit:['ვაი! ახლა მეც!','ჰიჰი, კიდევ!','არ მომხვდა! …კარგი, მომხვდა.']},
   {who:'ნათელა', talk:['ვერ გამოვალ დღეს, სახლი უნდა დავალაგო — ვიღაც გადმოდის ამ სახლში.','იცოდეთ, რომ მომენატრებით…!'], hit:['ჩემი ვეფხვის ტყავი!','სტილი გამიფუჭე!','მაინც ლამაზი ვარ.'],
                   sled:['ყურადღებიიიიით!!!','დააკვირდით, რას აკეთებთ!'],
-                  raid:['მე წავედი და თქვენზე გული არ მწყდება!']},
+                  raid:['მე აღარ ვიქნები და თქვენზე გულიც არ მწყდებააააა!']},
   {who:'ყარალა', talk:['გილოცავთ ახალ წელს!!!','გესმით? თუ კიდევ უფრო ხმამაღლა ვთქვა?!'], hit:['ვაააიმეეე!!!','ვინ მესროლა?!!','ახლა მთელი სოფელი გაიგებს!!!'],
                   sled:['აუუუ, კიდე ვისრიალოთ რააა!','საქანელებიც მინდა, სადმე ხომ არ დაგინახავთ?'],
-                  raid:['ვინააა შენი დაიკო, ბიჭო?!','როგორ გესმით ჩემი ხმაა?!']},
+                  raid:['როგორ გესმით ჩემი ხმაა?!']},
   {who:'ლაშა',   talk:['ეს რა თოვლია? ადრე უფრო კარგი იყო ხოლმე.','ხელფასებზე რამე ხომ არ ისმის?'],
                   sled:['მემგონი ვცივდებიიიიი…','აუ, დავსველდი, მე უეჭველი გავცივდებიიიი!'],
                   raid:['აუ, მომარტყა!','ეხლა ნახეთ, რა გიყოთ!'], hit:['ყაბალახმა გადამარჩინა.','ეჰ, ახალგაზრდობა…','ჩვენს დროს ასე არ ისროდნენ.']},
   {who:'ბოსი',   talk:['ყველას დიდი მადლობა ამ წლისთვის!','ფოსტის ყუთში წერილი ჩამიგდეთ!'], hit:['ბოსს?! …კარგი სროლაა, გუნდო!','ახლა ჩემი ჯერია!','პრემიას დაემშვიდობე! ვხუმრობ!']},
   {who:'თიკო', talk:['აუ, რას თოოოვს, ეხლა ბორჯომში ჩამაგდოოო…','მოიცა, ერთი ფოტოც და გამოვალ…'], hit:['ჩემი ვარცხნილობა!!','თვალის ტუში!','ფოტომდე მაინც დამელოდე!'],
                   sled:['ნელააააა!','ამაზეც ზაფხულები აყენია? რატომ მოვცურდით?'],
-                  raid:['ჩემი ვარცხნილობა! ახლა ნახავთ!','ფოტოზე ყველა თოვლიანები გამოხვალთ!']},
+                  raid:['აუ, თმებში მომხვდა…. ჩემი ვარცხნილობააააა!','ფოტოზე ყველა თოვლიანები გამოვალთ!']},
   {who:'მარია', talk:['აქ ყველაზე რთული ხასიათი მე მაქვს! გასაგებია?','ვერ გამოვალ გარეთ, არ მცალია, ჯერ ახალ შვებულებებს ვალაგებ!'], hit:['ასე ხვდებიან ახალ მეზობელს?','მივხვდი — გუნდაობა აქ ტრადიციაა!','ახლა მეც თქვენიანი ვარ!'],
                   sled:['პირველად ვსრიალებ ამ სოფელში!','ესეც მისასალმებელი ტრადიცია ყოფილა?'],
                   raid:['რიგის ნომერი აიღე, თუ გესროლო პირდაპირ?','აქეთ გამომხედე, აქეთ!']},
@@ -534,7 +535,7 @@ function setBtn(){const on=playing&&(BG&&!bgFail?!BG.paused:(ac&&ac.state==='run
 mb.addEventListener('click',()=>{if(playing){userMuted=true;stop()}else{userMuted=false;try{play();ac.resume()}catch(e){}}});
 /* autoplay: start right away; if the browser holds sound back, start on the very first touch/click/key */
 try{play();ac.onstatechange=setBtn}catch(e){}
-const kick=()=>{if(!userMuted&&!(typeof dine!=='undefined'&&dine&&dine.kind==='sing')){try{if(playing&&BG&&!bgFail&&BG.paused)playing=false;play();ac.resume().then(setBtn)}catch(e){}}if(playing&&(bgFail||(BG&&!BG.paused)))['pointerdown','touchstart','keydown','click'].forEach(t=>removeEventListener(t,kick,true))};
+const kick=()=>{if(!userMuted&&!window.__noBg){try{if(playing&&BG&&!bgFail&&BG.paused)playing=false;play();ac.resume().then(setBtn)}catch(e){}}if(playing&&(bgFail||(BG&&!BG.paused)))['pointerdown','touchstart','keydown','click'].forEach(t=>removeEventListener(t,kick,true))};
 ['pointerdown','touchstart','keydown','click'].forEach(t=>addEventListener(t,kick,true));
 function boom(){if(!ac||ac.state!=='running')return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=window._nb;f.type='lowpass';f.frequency.value=700;s.connect(f);f.connect(a);a.connect(master);a.gain.setValueAtTime(.5,t);a.gain.exponentialRampToValueAtTime(.001,t+.2);s.start(t);s.stop(t+.2);for(let k=0;k<6;k++)jingle(t+.15+Math.random()*.4,.05)}
 function sleighBells(){if(!ac||ac.state!=='running')return;const t=ac.currentTime;for(let k=0;k<30;k++)jingle(t+k*.09+Math.random()*.03,k%4?.06:.1);[88,91,93,96].forEach((m,k)=>bell(t+1+k*.12,hz(m),.3,.05))}
@@ -834,7 +835,7 @@ cv.addEventListener('pointerdown',e=>{dragging=true;moved=0;px=lastX=e.clientX;p
 cv.addEventListener('pointermove',e=>{if(!dragging||mode==='sled'||mode==='battle'||mode==='protest'||mode==='pend'||mode==='photo'||mode==='dine')return;const dx=e.clientX-lastX;lastX=e.clientX;moved=Math.max(moved,Math.abs(e.clientX-px)+Math.abs(e.clientY-py));if(moved>6){if(mode==='house')leaveHouse();const s=(mode==='tree'?.011:.007);W.rotation.y+=dx*s;vel=dx*s}});
 cv.addEventListener('pointerup',e=>{dragging=false;if(moved<=8)pick(e.clientX,e.clientY)});
 cv.addEventListener('pointercancel',()=>dragging=false);
-function pick(x,y){if(!ready3d)return;if(!userMuted&&!playing){try{play()}catch(_){}}
+function pick(x,y){if(!ready3d)return;if(!userMuted&&!playing&&!window.__noBg){try{play()}catch(_){}}
  ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,cam);const hit=ray.intersectObjects(clickables,false)[0];const d=hit&&hit.object.userData.hit;
  if(!d||mode==='sled'||mode==='battle'||mode==='protest'||mode==='pend'||mode==='photo'||mode==='dine'){if(y<innerHeight*.5)firework(x,y);return}
  if(d.k==='term'){ding(72,.06);toast('💳',' '+TERM_LINES[termK++%TERM_LINES.length]);return}
@@ -1040,8 +1041,9 @@ document.getElementById('home').onclick=endSled;
 
 /* ---- snowball raid on the subscribers ---- */
 /* აბონენტების სოფელზე თავდასხმის ფრაზები */
-const RAID={march:['წიინ, ჩემო გუნდოოო!','აბონენტებო, მოვდივართ!','ჰოოოო!','გუნდები მზადაა!'],fire:'ესროლეთ! ❄',
- abOut:['აუუ, როგორ მეზიზღებიიიი!','ამწე კალათა მოიყვანეეთ!','სულ შხამად შეგერგოთ ჩემი 10 ლარი!','ბოლო დროს მაგრა ურევთ უკვე!','ნათიიი, ვერ მიცანი? დოლიძე ვარ, დოლიძე!'],
+const RAID={bossMarch2:'აბა, დაირაზმეთ, წინასწარ გაამზადეთ გუნდები!',march:['წიინ, ჩემო გუნდოოო!','აბონენტებო, მოვდივართ!','ჰოოოო!','გუნდები მზადაა!'],fire:'ესროლეთ! ❄',
+ abOut:['აუუ, როგორ მეზიზღებიიიი!','გუნდების სროლას ამწე კალათა მოიყვანეთ, გირჩევნიათ!','სულ შხამად შეგერგოთ ჩემი 10 ლარი!','ბოლო დროს მაგრა ურევთ უკვე!','ნათიიი, ვერ მიცანი? დოლიძე ვარ, დოლიძე!','ნელა, დაიკო!'],
+ replies:[[/დოლიძე/,'ნათელა','წადი შენიიიიიი!'],[/დაიკო/,'ყარალა','ვინააა შენი დაიკო, ბიჭო?!']],
  abHit:['ვაი!','კიდევ!','ჰაჰა, ააცდინეთ!','ცივაა!'],teamHit:['მომხვდა!','უი!','ცივაა!','ჰაჰა!'],
  abEnd:['გილოცავთ ახალ წელს!','მადლობა, რომ მოხვედით!'],bossEnd:'აბონენტებო, გილოცავთ ახალ წელს! ✦',teamEnd:'ჰოოოო!'};
 const ABON_LOOKS=[{hat:'beanie',col:0xc8323c,shirt:0x3b6fb6},{hat:'santa',shirt:0x2f8f4e},{hat:'cap',col:0x4a4a56,shirt:0xc49a62,must:0x3a2320},{hat:'earmuffs',hair:0x6b3f22,col:0x6cc6ff,shirt:0xf2c14e},{hat:'bun',hair:0x2a1a12,shirt:0x8a4fb0},{hat:'papakha',col:0x2a2523,shirt:0x7a2a2f,beard:0x4a3426},{hat:'pigtails',hair:0xd2401e,col:0xffffff,shirt:0x24704a,scale:.85},{hat:'long',hair:0xe2b65c,shirt:0xff8fb8}];
@@ -1078,12 +1080,12 @@ function startBattle(){logAct('raid');if(!ready3d||battle)return;if(!userMuted&&
  HOUSES.forEach((h,i)=>{const w=buildWalker(i),hp=houses[i].position,ah=Math.atan2(hp.x,hp.z);w.position.set(Math.sin(ah)*10.4,0,Math.cos(ah)*10.4);w.rotation.y=ah+Math.PI;w.userData.i=i;
   const P=[new THREE.Vector3(Math.sin(ah)*8,0,Math.cos(ah)*8)],da=angDelta(ah,ROAD_A),n=Math.ceil(Math.abs(da)/.4);for(let k=1;k<=n;k++){const a=ah+da*k/n;P.push(new THREE.Vector3(Math.sin(a)*8,0,Math.cos(a)*8))}
   const sl=slotOf(i);P.push(G.clone().add(sl),BL.clone().add(sl));w.userData.path=P;W.add(w);B.team.push(w)});
- const boss=B.team[TYPES.indexOf('boss')];bt(()=>speak(boss.userData.i,RAID.march[0],0,boss.userData.ch,null,2300),900);
- [3300,5700,8100].forEach((ms,k)=>bt(()=>{clearBubbles();const w=rnd(B.team.filter(x=>x!==boss));speak(w.userData.i,RAID.march[1+k%3],0,w.userData.ch,null,2300)},ms))}
+ const boss=B.team[TYPES.indexOf('boss')];
+ bt(()=>{clearBubbles();speak(boss.userData.i,RAID.bossMarch2,0,boss.userData.ch,null,2800)},900);[3900,6300].forEach((ms,k)=>bt(()=>{clearBubbles();const w=rnd(B.team.filter(x=>x!==boss));speak(w.userData.i,RAID.march[1+k%3],0,w.userData.ch,null,2300)},ms))}
 function onLine(){const B=battle;B.phase='line';const face=Math.atan2(RD.x,RD.z);B.team.forEach(w=>w.userData.face=face);document.getElementById('hint').textContent='გუნდაობა აბონენტებთან!';
  const boss=B.team[TYPES.indexOf('boss')];speak(boss.userData.i,RAID.fire,0,boss.userData.ch);
  const rs=B.team.filter(w=>((HOUSES[w.userData.i]||{}).raid||[]).length),Q=[];[0,1].forEach(n=>rs.slice().sort(()=>Math.random()-.5).forEach(w=>{const L=HOUSES[w.userData.i].raid;if(L[n])Q.push([w,L[n]])}));
- const M=[];let ai=0;const natW=B.team.find(w=>HOUSES[w.userData.i].who==='ნათელა'),pushAb=()=>{const q=['ab',ai];M.push(q);if(natW&&/დოლიძე/.test(RAID.abOut[ai]))M.push([natW,'წადი შენიიიიიი!']);ai++};Q.forEach((q,k)=>{M.push(q);if(k%3===2&&ai<RAID.abOut.length)pushAb()});while(ai<RAID.abOut.length)pushAb();const GAP=2400;
+ const M=[];let ai=0;const pushAb=()=>{M.push(['ab',ai]);(RAID.replies||[]).forEach(([re,n,txt])=>{if(re.test(RAID.abOut[ai])){const w=B.team.find(x=>HOUSES[x.userData.i].who===n);if(w)M.push([w,txt])}});ai++};Q.forEach((q,k)=>{M.push(q);if(k%3===2&&ai<RAID.abOut.length)pushAb()});while(ai<RAID.abOut.length)pushAb();const GAP=2400;
  M.forEach((q,k)=>bt(()=>{clearBubbles();B.talkUntil=performance.now()+GAP;if(q[0]==='ab'){const a=B.ab[q[1]%Math.max(1,B.ab.length)];if(a)speak(a.userData.key,RAID.abOut[q[1]],0,a.userData.ch,'აბონენტი',GAP-150)}else speak(q[0].userData.i,q[1],0,q[0].userData.ch,null,GAP-150)},2600+k*GAP));B.finAt=Math.max(14500,2600+M.length*GAP+600);
  B.ints.push(setInterval(()=>{if(battle!==B||B.phase==='end')return;const w=rnd(B.team),out=B.ab.filter(a=>a.userData.ready);
   if(out.length&&Math.random()<.55){const a=rnd(out);wThrow(w,headPos(a),{kind:'bat',abon:a})}else{const h=rnd(abHouses);const v=new THREE.Vector3((Math.random()-.5)*.6,.8+Math.random()*.6,(Math.random()-.5)*.6);h.localToWorld(v);wThrow(w,v,{kind:'bat',house:h})}},330));
@@ -1236,8 +1238,8 @@ document.getElementById('photobtn').onclick=startPhoto;document.getElementById('
 const SONG_SRC=['song.mp3','https://cdn1.suno.ai/9dafa72b-37fe-433f-a74e-c6dba19e384f.mp3'];let song=null,songK=0,songWas=false,songFade=null;
 function songEl(){if(song)return song;song=new Audio();song.preload='auto';song.src=SONG_SRC[0];song.addEventListener('error',()=>{if(songK<SONG_SRC.length-1){songK++;song.src=SONG_SRC[songK];if(song.dataset.want==='1')song.play().catch(()=>songFail())}else songFail()});return song}
 function songFail(){if(song)song.dataset.want='';if(!userMuted&&!playing){try{play()}catch(_){}}}
-function songStart(){if(userMuted)return;const a=songEl();clearInterval(songFade);songWas=playing||songWas;if(playing){try{stop()}catch(_){}}a.volume=.9;try{a.currentTime=0}catch(_){}a.dataset.want='1';const p=a.play();if(p&&p.catch)p.catch(()=>songFail())}
-function songStop(){const a=song;if(!a||a.dataset.want!=='1')return;a.dataset.want='';clearInterval(songFade);let n=0;const fin=()=>{clearInterval(songFade);try{a.pause()}catch(_){}try{a.currentTime=0}catch(_){}a.volume=.9;songWas=false;if(!userMuted&&!playing){try{play()}catch(_){}}};songFade=setInterval(()=>{n++;try{a.volume=Math.max(0,a.volume-.12)}catch(_){}if(a.volume<=.02||n>=7)fin()},80)}
+function songStart(){window.__noBg=true;if(userMuted)return;const a=songEl();clearInterval(songFade);songWas=playing||songWas;if(playing){try{stop()}catch(_){}}a.volume=.9;try{a.currentTime=0}catch(_){}a.dataset.want='1';const p=a.play();if(p&&p.catch)p.catch(()=>songFail())}
+function songStop(){window.__noBg=false;const a=song;if(!a||a.dataset.want!=='1')return;a.dataset.want='';clearInterval(songFade);let n=0;const fin=()=>{clearInterval(songFade);try{a.pause()}catch(_){}try{a.currentTime=0}catch(_){}a.volume=.9;songWas=false;if(!userMuted&&!playing){try{play()}catch(_){}}};songFade=setInterval(()=>{n++;try{a.volume=Math.max(0,a.volume-.12)}catch(_){}if(a.volume<=.02||n>=7)fin()},80)}
 
 /* ---- "სადმე ხომ არ დავსხდეთ?" — yard talk, restaurant, back out ---- */
 const DINE={
@@ -1350,7 +1352,7 @@ function exitDine(){const D=dine;if(!D)return;if(D.musicWas&&!userMuted&&!playin
  D.at3(()=>{clearBubbles();document.getElementById('hint').textContent='ყველა სახლისკენ…';D.men.forEach(w=>{const i=w.userData.i,hp=houses[i].position,ah=Math.atan2(hp.x,hp.z),p=w.position,a0=Math.atan2(p.x,p.z),d2=angDelta(a0,ah),r0=Math.max(8,Math.min(9.5,Math.hypot(p.x,p.z)-2)),P=[],n=Math.max(1,Math.ceil(Math.abs(d2)/.35));
   for(let q=1;q<=n;q++){const a=a0+d2*q/n;P.push(new THREE.Vector3(Math.sin(a)*r0,0,Math.cos(a)*r0))}P.push(new THREE.Vector3(Math.sin(ah)*10.6,0,Math.cos(ah)*10.6));w.userData.face=null;w.userData.spd=.14+Math.random()*.03;w.userData.path=P;w.userData.onArrive=()=>{w.visible=false}});
   mode='over';goals();D.at3(()=>endDine(),7000)},ms+900)}
-function cleanDine(){const D=dine;if(!D)return;if(D.musicWas&&!userMuted&&!playing){try{play()}catch(_){}}{const sl=document.getElementById('sleigh');if(sl)sl.style.visibility=''}songStop();karaoke('');(D.extra||[]).forEach(o=>{if(o.parent)o.parent.remove(o)});D.T.forEach(clearTimeout);D.men.forEach(w=>{if(w.parent)w.parent.remove(w)});dine=null;clearBubbles();gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=true}));
+function cleanDine(){const D=dine;if(!D)return;if(D.kind==='bye')byeMusicStop();if(D.musicWas&&!userMuted&&!playing){try{play()}catch(_){}}{const sl=document.getElementById('sleigh');if(sl)sl.style.visibility=''}songStop();karaoke('');(D.extra||[]).forEach(o=>{if(o.parent)o.parent.remove(o)});D.T.forEach(clearTimeout);D.men.forEach(w=>{if(w.parent)w.parent.remove(w)});dine=null;clearBubbles();gifts.forEach(g=>g.children.forEach(c=>{if(c.isSprite)c.visible=true}));
  if(dineIG){const u=dineIG.userData;u.cake.scale.setScalar(.001);u.dl.intensity=0}if(typeof sc!=='undefined'&&sc.style)sc.style.opacity='';document.getElementById('fade').classList.remove('show')}
 function endDine(){cleanDine();zoomTree(false)}
 document.getElementById('dinebtn').onclick=startDine;
@@ -1428,7 +1430,7 @@ try{SEEN=JSON.parse(localStorage.getItem('village-seen')||'null')}catch(_){}
 function fmtAgo(t){if(!t)return'';const m=Math.round((Date.now()-t)/60000);if(m<1)return'ახლა';if(m<60)return m+' წთ წინ';const h=Math.round(m/60);if(h<24)return h+' სთ წინ';const d=new Date(t);return d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
 let seenOff=null;
 function renderSeen(rows){const box=document.getElementById('seenlist');box.textContent='';const boss=TYPES.indexOf('boss');
- HOUSES.forEach((h,i)=>{if(i===boss)return;const recs=rows.filter(r=>r.who===h.who),ev={};let last=0;recs.forEach(r=>{last=Math.max(last,r.last||0);for(const k in (r.ev||{})){const a=r.ev[k],b=ev[k];ev[k]=b?{n:(b.n||0)+(a.n||0),last:Math.max(b.last||0,a.last||0)}:{n:a.n||0,last:a.last||0}}});
+ HOUSES.forEach((h,i)=>{if(i===boss)return;const recs=rows.filter(r=>r.who===h.who),ev={};let last=0;recs.forEach(r=>{if((r.last||0)>=RESET_SEEN_T)last=Math.max(last,r.last||0);for(const k in (r.ev||{})){const a=r.ev[k],b=ev[k];if((a.last||0)<RESET_SEEN_T)continue;ev[k]=b?{n:(b.n||0)+(a.n||0),last:Math.max(b.last||0,a.last||0)}:{n:a.n||0,last:a.last||0}}});
   const done=ACTS.filter(a=>ev[a[0]]).length,card=document.createElement('div');card.className='sncard';const hd=document.createElement('div');hd.className='snhd';const b=document.createElement('b');b.textContent=h.who;const sm=document.createElement('small');sm.textContent=last?('ბოლოს: '+fmtAgo(last)+' · '+done+'/'+ACTS.length):'ჯერ არ შემოსულა';hd.append(b,sm);
   const bar=document.createElement('div');bar.className='snbar';const fi=document.createElement('i');fi.style.width=(done/ACTS.length*100)+'%';bar.append(fi);const ch=document.createElement('div');ch.className='snchips';
   ACTS.forEach(([k,ic,lb])=>{const e=ev[k],c=document.createElement('span');c.className='snc'+(e?' on':'');c.textContent=ic+' '+lb+(e&&e.n>1&&['throw','sled','chat','house'].includes(k)?' ×'+e.n:'');c.title=e?fmtAgo(e.last):'არა';ch.append(c)});
@@ -1436,15 +1438,31 @@ function renderSeen(rows){const box=document.getElementById('seenlist');box.text
 function openSeen(){if(!isBoss())return;closeWhat();const p=document.getElementById('seenp');p.classList.add('show');const note=document.getElementById('seennote');
  if(dbState==='on'){note.textContent='იტვირთება…';try{if(seenOff)seenOff();seenOff=db.collection('seen').onSnapshot(q=>{note.textContent='';renderSeen(q.docs.map(d=>d.data()||{}))},()=>{note.textContent='სხვების მონაცემები ვერ ჩაიტვირთა — ბოსის ანგარიშით/კოდით შედი.';renderSeen(SEEN?[SEEN]:[])})}catch(_){}}
  else{note.textContent='საერთო ბაზა არ არის დაკავშირებული — ჩანს მხოლოდ ამ ტელეფონის მონაცემები.';renderSeen(SEEN?[SEEN]:[])}}
+
+let RESET_SEEN_T=0;
+function applySeenReset(t){if(!t||t<=((SEEN&&SEEN.resetAt)||0)){RESET_SEEN_T=Math.max(RESET_SEEN_T,t||0);return}RESET_SEEN_T=Math.max(RESET_SEEN_T,t);const w=(SEEN&&SEEN.who)||(me>=0?who(me):'');SEEN={ev:{},resetAt:t,who:w};
+ try{localStorage.setItem('village-seen',JSON.stringify(SEEN));Object.keys(localStorage).filter(k=>k.startsWith('village-spun-')).forEach(k=>localStorage.removeItem(k))}catch(_){}
+ seenLoaded=true;if(dbState==='on'&&uid)db.doc('seen/'+uid).set({who:w,last:0,ev:{},resetAt:t}).catch(()=>{})}
+(function waitReset(){if(dbState==='wait')return setTimeout(waitReset,900);if(dbState!=='on')return;try{db.doc('stats/_reset').onSnapshot(sn=>{const v=sn&&sn.exists?sn.data():null;if(v&&v.seenT)applySeenReset(+v.seenT)},()=>{})}catch(_){}})();
+{let armed=false,at;const rb=document.getElementById('seenreset');rb.onclick=async()=>{if(!isBoss())return;if(!armed){armed=true;rb.textContent='დარწმუნებული ხარ? ყველას ყველაფერი წაეშლება — კიდევ დააჭირე';at=setTimeout(()=>{armed=false;rb.textContent='🗑 ყველა მიღწევის განულება'},5000);return}
+ clearTimeout(at);armed=false;rb.disabled=true;const now=Date.now();try{zeroLocal()}catch(_){}applySeenReset(now);
+ if(dbState==='on'){try{await db.doc('stats/_reset').set({reset:1,t:now,seenT:now});toast('🗑','ყველა მიღწევა განულდა ყველასთვის ✓')}catch(e){toast('🗑','ამ მოწყობილობაზე განულდა. ყველასთვის ვერ მოხერხდა.')}}else toast('🗑','მიღწევები განულდა ✓');
+ rb.textContent='🗑 ყველა მიღწევის განულება';rb.disabled=false;openSeen()};
+ setInterval(()=>{rb.hidden=!isBoss()},800)}
 document.getElementById('seenbtn').onclick=openSeen;document.getElementById('seenclose').onclick=()=>{document.getElementById('seenp').classList.remove('show');try{if(seenOff)seenOff()}catch(_){}seenOff=null};
 setInterval(()=>{const b=document.getElementById('seenbtn');if(b)b.hidden=!isBoss()},800);
 
+/* ---- farewell music (gza.mp3) ---- */
+let byeAu=null,byeWas=false;
+function byeMusicStart(){window.__noBg=true;if(userMuted)return;if(!byeAu){byeAu=new Audio('gza.mp3');byeAu.preload='auto';byeAu.loop=true}byeWas=playing;if(playing){try{stop()}catch(_){}}try{byeAu.currentTime=0}catch(_){}byeAu.volume=.9;byeAu.dataset.want='1';const p=byeAu.play();if(p&&p.catch)p.catch(()=>{byeAu.dataset.want='';if(!userMuted&&!playing){try{play()}catch(_){}}})}
+function byeMusicStop(){window.__noBg=false;const a=byeAu;if(!a||a.dataset.want!=='1')return;a.dataset.want='';let n=0;const iv=setInterval(()=>{n++;try{a.volume=Math.max(0,a.volume-.1)}catch(_){}if(a.volume<=.02||n>=10){clearInterval(iv);try{a.pause()}catch(_){}a.volume=.9;if(!userMuted&&!playing){try{play()}catch(_){}}}},90)}
+
 /* ---- "როგორ ვიწყებთ 2027 წელს?" — Nati's farewell, a twist, and a newcomer ---- */
 const BYE={who:'ნათელა',
- sad:[['ნათელა','10 წელი გავიდა და უნდა დაგტოვოთ, მაგრამ იცოდეთ, რომ ყოველთვის მემახსოვრებით… 👋'],['boss','ნათი, დღეს გაცილებთ… ძალიან მოგვენატრები.'],['თეკო','ჩაი წაიღე გზაში, არ გაცივდე! 😢'],['კაჭო','ნათიიი, არ წახვიდე! 😭'],['ყარალა','ვინღა მოგვიწყობს ღონისძიებებს?! 😢'],['ლაშა','ფონდის ფულს ვისთან ჩავრიცხავთ ეხლა?'],['მარია','მე ახლა მოვედი და შენ მიდიხარ?..'],['თიკო','ბოლო სელფი ერთად! 📸'],['დევდო','პატარაც გემშვიდობება 👶']],
- joy:[['ყარალა','ჰოოოოო! ახლა კი დისკოთეკა!!! 💃'],['კაჭო','Ура!!! 🎉'],['ლაშა','ფონდი ახლა ჩვენია! 💸'],['თიკო','ახლა ვინ გვეტყვის „დააკვირდით, რას აკეთებთ"?! 😂'],['მარია','ესეც ასეეეე!'],['თეკო','ბოლოს და ბოლოს, სიმშვიდე! 😌'],['დევდო','პატარაც ცეკვავს! 👶💃'],['boss','ნათი… მაინც მოგვენატრები… 😔']],
+ sad:[['ნათელა','10 წელი გავიდა და უნდა დაგტოვოთ, მაგრამ იცოდეთ, რომ ყოველთვის მემახსოვრებით… 👋'],['boss','ნათი, დღეს გაცილებთ… ძალიან მოგვენატრები.'],['თეკო','ნათი, მე მოვალ ხოლმე შენთან ხშირად ❤️'],['კაჭო','ნათიიი, არ წახვიდე! 😭'],['ყარალა','ძალიან მომენატრები, ნათელ…..'],['ლაშა','ფონდის ფულს ვისთან ჩავრიცხავთ ეხლა?'],['მარია','მე ახლა მოვედი და შენ მიდიხარ?..'],['თიკო','ბოლო სელფი ერთად! 📸'],['დევდო','აუ, კაი რააა… რომ გამოვალ, არ დამხვდები?']],
+ joy:[['ყარალა','ბოოოს, ყოველთვის უფრო მიყვარდი, ვიდრე ნათელა…'],['კაჭო','Ура!!! 🎉'],['ლაშა','ფონდი ახლა ჩვენია! 💸'],['თიკო','არც პირველია და არც ბოლო იქნება, ასე რომ, გავიღიმოთ, ხალხოო! 😊'],['მარია','ესეც ასეეეე!'],['თეკო','ბოსი რჩება, მთავარიაააა!'],['დევდო','ეხლა დავფიქრდები მალე გამოსვლაზე 😄'],['boss','ნათი… მაინც მოგვენატრები… 😔']],
  newbie:'გამარჯობა… ეს სახლი თავისუფალია? 👋'};
-function startBye(){if(!ready3d||battle||sled||photo||dine)return;closeWhat();clearBubbles();setActs(false);clearTimeout(backT);logAct('bye');
+function startBye(){if(!ready3d||battle||sled||photo||dine)return;closeWhat();byeMusicStart();clearBubbles();setActs(false);clearTimeout(backT);logAct('bye');
  const T=[];const D={T,men:[],phase:'bye',kind:'bye',extra:[]};dine=D;const at3=(fn,ms)=>T.push(setTimeout(()=>{if(dine===D)fn()},ms));D.at3=at3;
  mode='dine';focus=-1;vel=0;document.getElementById('hud').classList.add('small');document.getElementById('back').classList.add('show');const hn=document.getElementById('hint');hn.textContent='ნათი მიდის სოფლიდან…';hn.classList.remove('off');
  {const f=document.getElementById('fade');f.textContent='როგორ ვიწყებთ 2027 წელს? 🌅';f.classList.add('show');at3(()=>f.classList.remove('show'),2000)}
